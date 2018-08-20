@@ -2,13 +2,54 @@ Most issues with front-end development arise due to inconsistencies in various a
 
 This guide makes no assumptions about your stack or the technology you use - because it is irrelevant. At the end of the day, technologies and frameworks are just tools to help get the job done, but unless your team is consistent with the below areas, no technology or framework will save your codebase, so it's important that you and your team are on the same page from the get-go.
 
-* Naming convention
+* Separation of concerns
 * Project architecture
+* Naming convention
 * Code styleguide
 * Code reviews
-* Separation of concerns
 * DOM Window agreement
 * Cross-technology communication
+
+## Separation of Concerns
+
+Understanding how and when concerns should be separated is probably the most important aspect when developing software of any kind. Without a sensible separation of concerns, your whole project will never be able to stand on its own two feet. It's likely you've already made a crucial separation of concerns, and that is separating your front-end code from your back-end code:
+
+```
+back-end/
+front-end/
+```
+
+...but this isn't enough; we need to go deeper.
+
+Within the front-end realm, the next significant relationship to be concerned about is that of logic and presentation.
+
+* Logic
+* Presentation
+
+Historically, this was made easy with specialized technologies; we would use `JavaScript` for logic, and `CSS` for presentation, and we didn't really have to think much more about it. Today, however, we aren't ruled by technologies; we are ruled by concepts, giving rise to innovations like [CSS-in-JS](https://hackernoon.com/all-you-need-to-know-about-css-in-js-984a72d48ebc) and [styled-components](https://www.styled-components.com/).
+
+Naturally, if your project is powered entirely by JavaScript and has no CSS, there is no way for you to separate your high-level concerns by technology, which means that separating high-level concerns by technology is not what we should be doing.
+
+The question we are trying to answer here is essentially "what top level directories should exist in my front-end's `src` directory.
+
+```
+src
+    modules
+```
+
+## Project Architecture
+
+Perhaps the next most important aspect is the way you and your team organize the various files and folders that compose your project's front-end. There is likely no single "holy-grail" of architectures, but by looking at the various goals our architecture should attempt to achieve, we can certainly narrow it down.
+
+A project architecture should be:
+
+###### Intuitive
+
+An ideal architecture will be intuitively navigable - you should be able to tell by looking at the architecture where to find something without resorting to searching for specific chunks of code.
+
+###### Modular & extensible
+
+Your architecture should allow for enough flexibility so that you can add and remove features with as little impact as possible. 
 
 ## Naming Convention
 
@@ -47,17 +88,3 @@ There is no substitute for consistency, so getting your team to agree upon a sin
 * OOCSS
 * SMACSS
 * ITCSS
-
-## Project Architecture
-
-Perhaps the next most important aspect is the way you and your team organize the various files and folders that compose your project's front-end. There is likely no single "holy-grail" of architectures, but by looking at the various goals our architecture should attempt to achieve, we can certainly narrow it down.
-
-A project architecture should be:
-
-###### Intuitive
-
-An ideal architecture will be intuitively navigable - you should be able to tell by looking at the architecture where to find something without resorting to searching for specific chunks of code.
-
-###### Modular & extensible
-
-Your architecture should allow for enough flexibility so that you can add and remove features with as little impact as possible. 
