@@ -121,7 +121,42 @@ Side-Nav
 
 For our example project we will assume that this is the entire list of modules for our project, and that we can create our entire UI using only these modules (but not necessarily only the code within these modules...).
 
-So far we haven't had to create anything along side our `modules` directory, but we need a place *include* these modules we've just created. If your website/webapp was extremely basic and just had one page/view, you may not need any other directories as you could have a root `index.html` and `app.js` alongside the `modules` directory. But in the more likely scenario your website/webapp has more than one page/view, this is probably the next biggest concern.
+So far we haven't had to create anything along side our `modules` directory, but we need a place *include* these modules we've just created. If your website/webapp was extremely basic and just had one page/view, you may not need any other directories as you could have a root `index.html` and `app.js` alongside the `modules` directory. But in the more likely scenario your website/webapp has more than one page/view, this is probably the next biggest concern, leaving us with:
+
+```
+src/
+|--modules/
+|--views/
+```
+
+There's [an article](https://hackernoon.com/structuring-projects-and-naming-components-in-react-1261b6e18d76) which refers to what we're calling `views` as `screens`. What you call this may or may not depend on the technologies you use, but moving forward we will also go with `screens`:
+
+```
+src/
+|--modules/
+|--screens/
+```
+
+In an ideal world this might be the end of it, but in the real world we will likely want to have some tools and utilities to either facilitate or speed-up development, as these are big concerns of ours, and there is no question in whether or not we should create a new high-level folder if it means speeding up and facilitating development. Tools/utilities might include polyfills, helper functions and libraries etc (again without making any assumptions about the technologies used).
+
+```
+src/
+|--modules/
+|--screens/
+|--tools/
+```
+
+The final thing that most projects will likely require is the ability to share theming values like colors and typography etc, since repeating these in your modules wouldn't be DRY and lead to time-consuming updates. Again depending on your technologies and other factors you may have a single configuration file and may not need a new directory, but for our example we will assume we may potentially have more than one theme:
+
+```
+src/
+|--modules/
+|--screens/
+|--themes/
+|--tools/
+```
+
+Once you strip away the technologies that once dictated your architecture and re-build it from the ground up using more sensible and flexible concerns, we are left with what feels like a comfortable starting point that could be used for most projects. Any changes beyond this will largely be influenced by the technologies you end up using as well as many other factors, but by sticking to this general guide you should always be in a decent position. If you're having to change your goals because of the technologies you're using, maybe you're sing the wrong technology. Choose the technologies that allow you to build what you need in a way that suits your goals.
 
 ## Naming Convention
 
