@@ -18,15 +18,17 @@ Synergy values include:
 
 ## Separation of Concerns
 
-Understanding how and when concerns should be separated is probably the most important aspect when developing software of any kind. Without a sensible separation of concerns, your whole project will never be able to stand on its own two feet. When deciding to separate concerns, it can be difficult to choose criteria on which to separate them. Some of our concerns when dealing with website/webapp code might be:
+Understanding how and when concerns should be separated is probably the most important aspect when developing software of any kind. Without a sensible separation of concerns, your whole project will never be able to stand on its own two feet. When deciding to separate concerns, it can be difficult to choose criteria on which to separate them. Some of the concerns when dealing with website/webapp code might be:
 
-* file types/technology (`.js`, `.scss`, `.json`, `.hbs`)
+* file types/technology (`.js`, `.scss`, `.json`, `.hbs` etc...)
 * environment (server/client side)
 * logic
 * presentation
 * accessibility
 * origin (first/second/third-party software)
 * importance
+* distributing/sharing
+* complexity
 
 And some of our goals when dealing with website/webapp code might be to create a product that is:
 
@@ -34,40 +36,92 @@ And some of our goals when dealing with website/webapp code might be to create a
 * scalable
 * performant
 * practical
+* DRY
 
 The nature of the goals and concerns means they are all intertwined into one confusing mess, so deciding how to cut and slice this mess is naturally a confusing process. With these concerns and goals considered, it should guide you into thinking about how to separate the concerns of your website/webapp. Decide how much weight each concern should hold, and compare your options.
 
-It's likely you've already made a crucial separation of concerns, and that is separating your front-end code from your back-end code. This separation of concern is probably the most common example for websites/webapps. Think about the reasons why this separation makes sense. At the highest level, what is the biggest concern? The environment?
+It's likely you've already made a crucial separation of concerns, and that is separating your front-end code from your back-end code. This separation of concern is probably the most common example for websites/webapps, to the extent that many projects even have separate repositories for their front and back end code. Think about the reasons why this separation makes sense. At the highest level, what is the biggest concern? The environment? The only assumption this guide makes is that your front-end code is isolated from your back-end code, hence the name "Front-End Guide".
 
-Within the front-end realm, traditionally the next most significant relationship to be concerned about is that of logic and presentation.
+For the sake of argument, our hypothetical example project is its own repository with implied `src` and `dist` directories, and we will be focusing on the `src` directory.
+
+Within the front-end realm, traditionally the next most significant relationship to be concerned about has been that of logic and presentation.
 
 * Logic
 * Presentation (styles)
 
-This relationship has traditionally been the highest-level front-end concern due to technological limitations; we would historically use `JavaScript` for logic, and `CSS` for presentation as we didn't have much other choice. Today, however, we aren't ruled by technologies; we are ruled by concepts, giving rise to more modular and reusable approaches, leading to innovations such as [CSS-in-JS](https://hackernoon.com/all-you-need-to-know-about-css-in-js-984a72d48ebc) and [styled-components](https://www.styled-components.com/).
+This relationship has traditionally been the highest-level front-end concern due to technological limitations; front-end development environments using things like node.js are relatively recent; before that it was just text-editors and basing your source-code architecture on the structure websites would interpret it, separating your files by technology (`html`, `js`, `css`, `images` etc..). Naturally as the way we develop evolves, as should (and has) our architecture. Today, however, we aren't ruled by technologies; we are ruled by concepts, giving rise to more modular and reusable approaches.
 
-The question we are trying to answer here is essentially "what top level directories should exist in my front-end's `src` directory?". Our biggest concern as UI developers is ultimately the user-interface - which is the DOM we create. A DOM is split up into sections using HTML. Since we aren't thinking in technologies, but rather thinking in concepts, we can translate "HTML sections" into "UI components", and since we are thinking in a modular way, we can adapt this to "UI modules". 
+So the question we are trying to answer here is essentially "what top level directories should exist in the front-end's `src` directory?". Our biggest concern as UI developers is ultimately the user-interface - which is the DOM we create. A DOM is split up into sections using HTML (styled with CSS and interacted with JavaScript). Since we aren't thinking in technologies, but rather thinking in concepts, we can translate "HTML sections" (and their encompassing styles and interactions) into "UI components", and since we are thinking in a modular way, we can adapt this into "UI modules".
 
 ```
 src/
 |--modules/
 ```
 
-Now that we understand how and why we should choose to separate our concerns, we can apply these concepts to create the rest of our project architecture.
+Each module would contain the relevant front-end assets required to be able to render as expected, whatever technologies they may be. Now that we understand how and why we should choose to separate our concerns, we can apply these concepts to create the rest of our project architecture.
 
 ## Project Architecture
 
-Perhaps the next most important aspect is the way you and your team organize the various files and folders that compose your project's front-end. There is likely no single "holy-grail" of architectures, but by looking at the various goals our architecture should attempt to achieve, we can certainly narrow it down.
+Perhaps the next most important aspect is the way you and your team organize the various files and folders that compose your project's front-end (which should largely be the result of how you separate your concerns). Given that the concerns on which to base the architecture will be weighted differently depending on various factors that will be unique to you and your project, there is no single holy-grail approach, but if we can agree what the goals for our architecture should be, it may be easy to agree whether or not a given architecture is solid, and it may be possible to agree on a generic, flexible architecture that would suit the average project as a starting point.
 
 A project architecture should be:
 
-###### Intuitive
+###### Intuitive & predictable
 
-An ideal architecture will be intuitively navigable - you should be able to tell by looking at the architecture where to find something without resorting to searching for specific chunks of code.
+An ideal architecture will be intuitively navigable - you should be able to tell by looking at the architecture where to find something without resorting to searching for specific chunks of code. A good separation of concerns would likely lead to an intuitively navigable architecture.
 
 ###### Modular & extensible
 
-Your architecture should allow for enough flexibility so that you can add and remove features with as little impact as possible. 
+Your architecture should allow for enough flexibility so that you can add and remove features with as little impact as possible, and be modular enough so that code can be reused without being repeated, and without having any external impact.
+
+Taking a look at the architecture of our example project so far, we've got `modules` as the only top-level concern: 
+
+```
+src/
+|--modules/
+```
+
+At this point, the consideration is whether or not we can contain all of our front-end code within separate modules within this `modules` directory. The likely answer is "no", but for now we might as well roll with it.
+
+Looking inside the `modules` directory, how to group your modules (or components) is where is starts to get quite subjective, so let's look at what our goal should be. We want to be able to create user-interfaces with our modules, with as much reusability and as little effort as possible. The goal could be extended to include keeping the number of modules down to a minimum so long as they're kept DRY. Having a lot of modules might seem helpful and practical, but if we can drop an existing module whilst satisfying the rest of our goals then we should do it.
+
+With this in mind, the ideal result would be a collection of generic reusable modules that could be adapted and extended to satisfy any design/UI requirement. The reality would however most likely result in requiring at least several non-generic specific modules that may only ever be used once, but let's still roll with the ideal scenario, as it means we don't have to make an assumption about how to group our modules (which as previously mentioned is quite subjective).
+
+Here's a list, in alphabetical order, of some UI modules:
+
+Accordion
+Alert-Bar
+Billboard
+Blockquote
+Breadcrumb
+Button
+Card
+Carousel
+Container
+Dropdown
+Footer
+Form
+Google-Map
+Header
+Heading
+Image
+List
+Logo
+Modal
+Navigation
+Overlay
+Preloader
+Progress-Bar
+Tables
+Tabs
+Tooltip
+Scroll-Top
+Search
+Side-Nav
+
+For our example project we will assume that this is the entire list of modules for our project, and that we can create our entire UI using only these modules (but not necessarily only the code within these modules...).
+
+So far we haven't had to create anything along side our `modules` directory, but we need a place *include* these modules we've just created. If your website/webapp was extremely basic and just had one page/view, you may not need any other directories as you could have a root `index.html` and `app.js` alongside the `modules` directory. But in the more likely scenario your website/webapp has more than one page/view, this is probably the next biggest concern.
 
 ## Naming Convention
 
