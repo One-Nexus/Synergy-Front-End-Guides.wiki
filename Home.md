@@ -53,6 +53,8 @@ src/
 |--modules/
 ```
 
+Now that we understand how and why we should choose to separate our concerns, we can apply these concepts to create the rest of our project architecture.
+
 ## Project Architecture
 
 Perhaps the next most important aspect is the way you and your team organize the various files and folders that compose your project's front-end. There is likely no single "holy-grail" of architectures, but by looking at the various goals our architecture should attempt to achieve, we can certainly narrow it down.
