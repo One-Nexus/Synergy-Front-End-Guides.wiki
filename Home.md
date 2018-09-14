@@ -62,7 +62,13 @@ Perhaps the most crucial aspect to a maintainable front-end is the naming conven
 The naming convention used by Synergy and Synergy projects follows the following structure:
 
 ```
-[module-name][component-glue][component-name][modifier-glue][modifier-name]
+[module][component-glue][component][modifier-glue][modifier]
+```
+
+Which in BEM would be represented as:
+
+```
+[block][element-glue][element][modifier-glue][modifier]
 ```
 
 This convention allows for syntactic flexibility whilst adhering to a standard philosophy.
