@@ -81,7 +81,7 @@ src/
 |--modules/
 ```
 
-At this point, the consideration is whether or not we can contain all of our front-end code within separate modules within this `modules` directory. The likely answer is "no", but for now we might as well roll with it.
+At this point, the consideration is whether or not we can contain all of our front-end code within separate modules within this `modules` directory. The likely answer is "no", but for now we might as well roll with an answer of "yes".
 
 Looking inside the `modules` directory, how to group your modules (or components) is where is starts to get quite subjective, so let's look at what our goal should be. We want to be able to create user-interfaces with our modules, with as much reusability and as little effort as possible. The goal could be extended to include keeping the number of modules down to a minimum so long as they're kept DRY. Having a lot of modules might seem helpful and practical, but if we can drop an existing module whilst satisfying the rest of our goals then we should do it.
 
