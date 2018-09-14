@@ -2,6 +2,12 @@ Most issues with front-end development arise due to inconsistencies in various a
 
 This guide makes no assumptions about your stack or the technology you use - because it is irrelevant. At the end of the day, technologies and frameworks are just tools to help get the job done, but unless your team is consistent with the below areas, no technology or framework will save your codebase, so it's important that you and your team are on the same page from the get-go.
 
+###### Synergy
+
+Synergy is a philosophy created to help lead to the creation of scalable UI products. It's core value is to isolate and reduce a UI into logical and meaningful domains to have a completely modular structure. One-Nexus provides tools to apply the Synergy philosophy to your website or webapp, but since Synergy is just a philosophy, you can can adhere to its values whilst using any tools or technologies.
+
+Synergy values include:
+
 * Separation of concerns
 * Project architecture
 * Naming convention
@@ -12,29 +18,39 @@ This guide makes no assumptions about your stack or the technology you use - bec
 
 ## Separation of Concerns
 
-Understanding how and when concerns should be separated is probably the most important aspect when developing software of any kind. Without a sensible separation of concerns, your whole project will never be able to stand on its own two feet. It's likely you've already made a crucial separation of concerns, and that is separating your front-end code from your back-end code:
+Understanding how and when concerns should be separated is probably the most important aspect when developing software of any kind. Without a sensible separation of concerns, your whole project will never be able to stand on its own two feet. When deciding to separate concerns, it can be difficult to choose criteria on which to separate them. Some of our concerns when dealing with website/webapp code might be:
 
-```
-back-end/
-front-end/
-```
+* file types/technology (`.js`, `.scss`, `.json`, `.hbs`)
+* environment (server/client side)
+* logic
+* presentation
+* accessibility
+* origin (first/second/third-party software)
+* importance
 
-...but this isn't enough; we need to go deeper.
+And some of our goals when dealing with website/webapp code might be to create a product that is:
 
-Within the front-end realm, the next significant relationship to be concerned about is that of logic and presentation.
+* maintainable
+* scalable
+* performant
+* practical
+
+The nature of the goals and concerns means they are all intertwined into one confusing mess, so deciding how to cut and slice this mess is naturally a confusing process. With these concerns and goals considered, it should guide you into thinking about how to separate the concerns of your website/webapp. Decide how much weight each concern should hold, and compare your options.
+
+It's likely you've already made a crucial separation of concerns, and that is separating your front-end code from your back-end code. This separation of concern is probably the most common example for websites/webapps. Think about the reasons why this separation makes sense. At the highest level, what is the biggest concern? The environment?
+
+Within the front-end realm, traditionally the next most significant relationship to be concerned about is that of logic and presentation.
 
 * Logic
-* Presentation
+* Presentation (styles)
 
-Historically, this was made easy with specialized technologies; we would use `JavaScript` for logic, and `CSS` for presentation, and we didn't really have to think much more about it. Today, however, we aren't ruled by technologies; we are ruled by concepts, giving rise to innovations like [CSS-in-JS](https://hackernoon.com/all-you-need-to-know-about-css-in-js-984a72d48ebc) and [styled-components](https://www.styled-components.com/).
+This relationship has traditionally been the highest-level front-end concern due to technological limitations; we would historically use `JavaScript` for logic, and `CSS` for presentation as we didn't have much other choice. Today, however, we aren't ruled by technologies; we are ruled by concepts, giving rise to more modular and reusable approaches, leading to innovations such as [CSS-in-JS](https://hackernoon.com/all-you-need-to-know-about-css-in-js-984a72d48ebc) and [styled-components](https://www.styled-components.com/).
 
-Naturally, if your project is powered entirely by JavaScript and has no CSS, there is no way for you to separate your high-level concerns by technology, which means that separating high-level concerns by technology is not what we should be doing.
-
-The question we are trying to answer here is essentially "what top level directories should exist in my front-end's `src` directory.
+The question we are trying to answer here is essentially "what top level directories should exist in my front-end's `src` directory?". Our biggest concern as UI developers is ultimately the user-interface - which is the DOM we create. A DOM is split up into sections using HTML. Since we aren't thinking in technologies, but rather thinking in concepts, we can translate "HTML sections" into "UI components", and since we are thinking in a modular way, we can adapt this to "UI modules". 
 
 ```
-src
-    modules
+src/
+|--modules/
 ```
 
 ## Project Architecture
