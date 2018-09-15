@@ -146,7 +146,7 @@ src/
 |--tools/
 ```
 
-The final thing that most projects will likely require is the ability to share theming values like colors and typography etc, since repeating these in your modules wouldn't be DRY and lead to time-consuming updates. Again depending on your technologies and other factors you may have a single configuration file and may not need a new directory, but for our example we will assume we may potentially have more than one theme:
+The final thing that most projects will likely require is the ability to share theming values like colors and typography etc, since repeating these in your modules wouldn't be DRY and would lead to time-consuming updates. Again depending on your technologies and other factors you may have a single configuration file and may not need a new directory, but for our example we will assume we may potentially have more than one theme:
 
 ```
 src/
