@@ -12,9 +12,7 @@ Synergy values include:
 * Project architecture
 * Naming convention
 * Code styleguide
-* Code reviews
 * DOM Window agreement
-* Cross-technology communication
 
 ## Separation of Concerns
 
@@ -89,35 +87,35 @@ With this in mind, the ideal result would be a collection of generic reusable mo
 
 Here's a list, in alphabetical order, of some UI modules:
 
-Accordion
-Alert-Bar
-Billboard
-Blockquote
-Breadcrumb
-Button
-Card
-Carousel
-Container
-Dropdown
-Footer
-Form
-Google-Map
-Header
-Heading
-Image
-List
-Logo
-Modal
-Navigation
-Overlay
-Preloader
-Progress-Bar
-Tables
-Tabs
-Tooltip
-Scroll-Top
-Search
-Side-Nav
+* Accordion
+* Alert-Bar
+* Billboard
+* Blockquote
+* Breadcrumb
+* Button
+* Card
+* Carousel
+* Container
+* Dropdown
+* Footer
+* Form
+* Google-Map
+* Header
+* Heading
+* Image
+* List
+* Logo
+* Modal
+* Navigation
+* Overlay
+* Preloader
+* Progress-Bar
+* Table
+* Tabs
+* Tooltip
+* Scroll-Top
+* Search
+* Side-Nav
 
 For our example project we will assume that this is the entire list of modules for our project, and that we can create our entire UI using only these modules (but not necessarily only the code within these modules...).
 
@@ -200,6 +198,26 @@ modifier-name: 'large'
 
 There is no substitute for consistency, so getting your team to agree upon a single convention is more important than the convention you ultimately choose - it's difficult to strictly follow an established convention and yield bad results (but not impossible). Other popular naming conventions include:
 
-* OOCSS
-* SMACSS
-* ITCSS
+* [OOCSS](#TODO)
+* [SMACSS](#TODO)
+* [ITCSS](#TODO)
+
+## Code styleguide
+
+Having a code styleguide is important as it ensure that the code you write is consistent, hence more predictable and maintainable. When the same codebase contains multiple conventions and standards it starts to become easy to lose control of. Whatever languages and technologies you're using, there will likely already be established styleguides for them, or you may decide a custom one is more appropriate. As long as everyone is following the same styleguide, that's the most important thing. 
+
+### JavaScript
+
+* One of the most popular JavaScript styleguides is the [Airbnb JavaScript Style Guide](https://github.com/airbnb/javascript)
+
+### CSS/Sass
+
+* Airbnb also have a [CSS/Sass styleguide](https://github.com/airbnb/css)
+
+### React/JSX
+
+* Airbnb also have a [JSX Styleguide](https://github.com/airbnb/javascript/tree/master/react)
+
+## DOM Window Agreement
+
+The Dom Window Agreement is a Synergy convention which dictates that all websites adhering to Synergy will expose `Synergy` to the `Window` object making it available as a global variable, meaning `window.Synergy` will never be `undefined`. This can just be an empty object, but the various One-Nexus tools that use Synergy all share the same configuration by looking to this object, to get things like the namespace component/modifier glue. The agreement allows for separate tools to talk to each other and share configuration at runtime.
