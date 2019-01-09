@@ -89,3 +89,29 @@ In summary, the tangible roles that have been recognised to encompass "front-end
 * Debugging
 
 With these roles in mind, the goal of One-Nexus is to provide tools and guides to facilitate UI developers and in turn front-end ops engineers.
+
+## UI Tools
+
+### One-Nexus
+
+> A toolkit for architecting and constructing modular front-end user-interfaces
+
+### Synergy
+
+> A front-end framework for creating modular, configurable and scalable UI components
+
+### Lucid
+
+> A set of Higher-Order Components for rendering UI elements that follow the Synergy naming convention
+
+### Polymorph
+
+> Style DOM elements that follow the Synergy naming convention (including BEM) using JavaScript
+
+### PAX5
+
+> A UI grid-system for React applications, styled with Polymorph
+
+### Cell
+
+> Style DOM elements that follow the Synergy naming convention (including BEM) using Sass
