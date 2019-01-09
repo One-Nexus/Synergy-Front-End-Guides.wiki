@@ -6,8 +6,9 @@ It can be difficult to know how to separate the front-end into different areas w
 
 * maintainable
 * scalable
-* performant
+* flexible
 * practical
+* performant
 * aesthetic
 * user-friendly
 * accessible
@@ -15,13 +16,47 @@ It can be difficult to know how to separate the front-end into different areas w
 
 In order to achieve these goals in the front-end realm, many tools, technologies, concepts and ideas have evolved over time, but it's rare to find somewhere that achieves all these goals, and achieves them all equally well. These goals can be achieved by setting up and following the right processes and practices, and do not only have to be the result of teams consisting of superheroes.
 
-The front-end realm may seep into the back-end realm in the form of API integrations and server calls etc, but whilst the front-end realm is being considered separate to the back-end realm, the "design/UX" realm also needs to be considered, as there is also plenty of overlap.
+The front-end realm may seep into the back-end realm in the form of API integrations and server calls etc, but whilst the front-end realm is being considered separate to the back-end realm, the "design/UX" realm also needs to be considered, as there is also plenty of overlap. 
 
-At this point it helps to bring up the terms "UI" and "API", and consider how they relate to front-end development. The "UI" can be thought of as the visual "look and feel" of how content/data is presented and how it is interacted with by the user, and the "API" can be thought of as the way the front-end talks to the back-end. Or alternatively, the UI can be thought of as the bridge to the design/UX realm from the front-end realm, and the API can be thought of as the bridge to the back-end realm.
+This is where the term "UI" comes into play. The "UI" can be thought of as the visual "look and feel" of how content/data is presented and how it is interacted with by the user, and is essentially the bridge between the design/UX realm and the front-end realm, for all intents and purposes. The bridge between the front-end realm and the back-end realm can be thought of as the API; how data is retrieved from and/or sent to the server by the client.
 
----
+With all these realms in mind, each realm might be responsible for producing the following in a project, taking into account the goals laid out earlier:
 
-* Design styleguide (cloud)
-* UI component library (cloud)
-* Implementation of UI components (client)
-* Back-end system (server)
+* Design styleguide (design/UX)
+* UI component library (UI)
+* Implementation of UI components/Integrate with backend API (client/API)
+* Back-end system (backend)
+
+Whilst there's no real reason to assume a front-end developer can't maintain the UI component library whilst also being responsible for implementing it and integrating it with the backend API at this stage, the recommendation will be that they shouldn't. Essentially, the creation of the library and the implementation of the library will be considered separate roles undertaken by separate people.
+
+As well as all the other goals previously laid out, several other considerations also need to be taken into account when creating a UI component library:
+
+* Adheration to design styleguide
+* Prototype implementations of components
+* Conducting user-research on prototypes
+* Documentation of components
+* DX of components
+* Testing of components
+
+Not taking into account that these considerations require specific skills and disciplines (though it's an important point to note), arguably satisfying all of these considerations to a high standard is a full-time job in and of itself. This is why third-party UI component libraries are so popular; they offer an out-the-box solution to something that should otherwise require another employee. 
+
+From this, the conclusion is that a UI developer is someone who builds/maintains a UI component library, creates prototypes and works closely with design/UX, whereas a client-side developer/front-end API developer is someone who integrates the component library with the backend API, and works more closely with the back-end developers. Remember that this separation of concerns with regards to front-end development is recommended to allow a team to be as productive as possible in a normal working schedule.
+
+Whilst this separation is perhaps the most significant, there are still other concerns with regards to front-end development that also have arguments for them being considered a full-time job as well. Some common time-consuming tasks of front-end developers include:
+
+* Setting up local development environment
+* Reviewing code
+* Deploying code/CI
+* Project architecture
+* Ensuring code is secure
+* Debugging
+
+These can be thought of as "operational" tasks, and form the "Front-End Ops" realm. Again, in order to satisfy the goals previously laid out, and in order to achieve some of the above tasks to a high standard, then it could arguably require the work of a full-time job to act as a sort of "front-end gatekeeper".
+
+In summary, the tangible roles that have been recognised to encompass "front-end development" are:
+
+* UI Developer
+* Client-Side Developer
+* Front-End Ops Engineer
+
+With these roles in mind, the goal of One-Nexus is to provide tools and guides to facilitate UI developers and front-end ops engineers.
