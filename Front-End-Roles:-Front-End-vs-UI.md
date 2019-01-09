@@ -1,3 +1,5 @@
+## Introduction
+
 When it comes website/web-app development, the typical way to approach it is to have a front and back end to represent the client and the server. So far this has worked well, and this paradigm doesn't seem to be changing any time soon.
 
 Whilst there can be overlap between the front and back end, these days the front-end realm is deep enough to itself be considered a broad concept, so it warrants addressing how this concept could be split up into separate roles with a goal of increasing productivity and software quality. Realistically, one person can only ever do so much (and is typically better skilled in certain areas), and to get the productivity and quality that is desired by so many, high attention needs dedicating to specific areas, umbrella'd by the term "front-end". By not choosing to view the front-end realm as separate areas of equal importance, then the quality and productivity of the project is jeopardised.
@@ -15,6 +17,8 @@ It can be difficult to know how to separate the front-end into different areas w
 * secure
 
 In order to achieve these goals in the front-end realm, many tools, technologies, concepts and ideas have evolved over time, but it's rare to find somewhere that achieves all these goals, and achieves them all equally well. These goals can be achieved by setting up and following the right processes and practices, and do not only have to be the result of teams consisting of superheroes.
+
+## Front-End vs UI
 
 The front-end realm may seep into the back-end realm in the form of API integrations and server calls etc, but whilst the front-end realm is being considered separate to the back-end realm, the "design/UX" realm also needs to be considered, as there is also plenty of overlap. 
 
@@ -38,9 +42,11 @@ As well as all the other goals previously laid out, several other considerations
 * DX of components
 * Testing of components
 
-Not taking into account that these considerations require specific skills and disciplines (though it's an important point to note), arguably satisfying all of these considerations to a high standard is a full-time job in and of itself. This is why third-party UI component libraries are so popular; they offer an out-the-box solution to something that should otherwise require another employee. 
+Not taking into account that these considerations require specific skills and disciplines (though it's an important point to note), arguably satisfying all of these considerations to a high standard is a full-time job in and of itself. This is why third-party UI component libraries are so popular; they offer an out-the-box solution to something that should otherwise require another employee.
 
 From this, the conclusion is that a UI developer is someone who builds/maintains a UI component library, creates prototypes and works closely with design/UX, whereas a client-side developer/front-end API developer is someone who integrates the component library with the backend API, and works more closely with the back-end developers. Remember that this separation of concerns with regards to front-end development is recommended to allow a team to be as productive as possible in a normal working schedule.
+
+## Front-End Ops
 
 Whilst this separation is perhaps the most significant, there are still other concerns with regards to front-end development that also have arguments for them being considered a full-time job as well. Some common time-consuming tasks of front-end developers include:
 
@@ -53,10 +59,33 @@ Whilst this separation is perhaps the most significant, there are still other co
 
 These can be thought of as "operational" tasks, and form the "Front-End Ops" realm. Again, in order to satisfy the goals previously laid out, and in order to achieve some of the above tasks to a high standard, then it could arguably require the work of a full-time job to act as a sort of "front-end gatekeeper".
 
+## Conclusion
+
 In summary, the tangible roles that have been recognised to encompass "front-end development" are:
 
-* UI Developer
-* Client-Side Developer
-* Front-End Ops Engineer
+### UI Developer
+
+* Create/maintain UI component library
+* Prototype implementations of components
+* Conducting user-research on prototypes
+* Documentation of components
+* DX of components
+* Testing of components
+
+### Client-Side Developer
+
+* Create container components
+* Integrate UI components
+* Handle implementation of backend API
+* Handle implementation with CMS
+
+### Front-End Ops Engineer
+
+* Setting up local development environment
+* Reviewing code
+* Deploying code/CI
+* Project architecture
+* Ensuring code is secure
+* Debugging
 
 With these roles in mind, the goal of One-Nexus is to provide tools and guides to facilitate UI developers and in turn front-end ops engineers.
