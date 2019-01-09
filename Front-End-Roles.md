@@ -59,4 +59,4 @@ In summary, the tangible roles that have been recognised to encompass "front-end
 * Client-Side Developer
 * Front-End Ops Engineer
 
-With these roles in mind, the goal of One-Nexus is to provide tools and guides to facilitate UI developers and front-end ops engineers.
+With these roles in mind, the goal of One-Nexus is to provide tools and guides to facilitate UI developers and in turn front-end ops engineers.
