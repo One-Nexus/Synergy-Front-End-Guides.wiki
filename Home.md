@@ -8,11 +8,12 @@ Synergy is a philosophy created to help lead to the creation of scalable UI prod
 
 Synergy values include:
 
-* Separation of concerns
-* Project architecture
-* Naming convention
-* Code styleguide
-* DOM Window agreement
+1. [Separation of concerns](#)
+2. [Project architecture](#)
+3. [Naming convention](#)
+4. [Code quality](#)
+5. [Documentation](#)
+6. [DOM Window contract](#)
 
 ## Separation of Concerns
 
@@ -203,6 +204,8 @@ There is no substitute for consistency, so getting your team to agree upon a sin
 * [ITCSS](#TODO)
 
 ## Code styleguide
+
+@TODO - mention unit testing, code reviews and git hooks etc
 
 Having a code styleguide is important as it ensure that the code you write is consistent, hence more predictable and maintainable. When the same codebase contains multiple conventions and standards it starts to become easy to lose control of. Whatever languages and technologies you're using, there will likely already be established styleguides for them, or you may decide a custom one is more appropriate. As long as everyone is following the same styleguide, that's the most important thing. 
 
