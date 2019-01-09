@@ -1,6 +1,6 @@
 ## Introduction
 
-When it comes website/web-app development, the typical way to approach it is to have a front and back end to correspond with the client and server. So far this has worked well, and this paradigm doesn't seem to be changing any time soon.
+When it comes website/web-app development, the typical way to approach it is to split it into two separate domains: front-end and back-end, to correspond with the client and server. So far this has worked well, and this paradigm doesn't seem to be changing any time soon.
 
 Whilst there can be overlap between the front and back end, these days the front-end realm is deep enough to itself be considered a broad concept, so it warrants addressing how this concept could be split up into separate roles with a goal of increasing productivity and software quality. Realistically, one person can only ever do so much (and is typically better skilled in certain areas), and to get the productivity and quality that is desired by so many, high attention needs dedicating to specific areas, umbrella'd by the term "front-end". By not choosing to view the front-end realm as separate areas of equal importance, then the quality and productivity of the project is jeopardised.
 
