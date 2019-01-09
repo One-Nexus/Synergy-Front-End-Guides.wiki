@@ -94,24 +94,42 @@ With these roles in mind, the goal of One-Nexus is to provide tools and guides t
 
 ### One-Nexus
 
+<img src="https://raw.githubusercontent.com/esr360/One-Nexus/master/src/ui/images/logo.png" width="270">
+
 > A toolkit for architecting and constructing modular front-end user-interfaces
 
 ### Synergy
 
+<img height="56px" src="http://www.onenexus.io/synergy/github-logo.png" />
+
 > A front-end framework for creating modular, configurable and scalable UI components
 
+### sQuery
+
+<img height="56px" src="http://www.onenexus.io/squery/images/squery-logo.png?v=2" />
+
+> Interact with DOM elements that follow the Synergy naming convention
+
 ### Lucid
+
+<img height="66px" src="http://www.onenexus.io/lucid/images/lucid-logo.png" />
 
 > A set of Higher-Order Components for rendering UI elements that follow the Synergy naming convention
 
 ### Polymorph
 
+<img height="56px" src="http://www.onenexus.io/polymorph/images/polymorph-logo.png" />
+
 > Style DOM elements that follow the Synergy naming convention (including BEM) using JavaScript
 
 ### PAX5
 
+<img height="56px" src="http://www.onenexus.io/pax5/images/pax5-logo.png" />
+
 > A UI grid-system for React applications, styled with Polymorph
 
 ### Cell
+
+<img height="80px" src="http://onenexus.io/cell/images/cell-logo.png" />
 
 > Style DOM elements that follow the Synergy naming convention (including BEM) using Sass
