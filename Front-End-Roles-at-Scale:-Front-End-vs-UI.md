@@ -103,11 +103,15 @@ With these roles in mind, the goal of One-Nexus is to provide tools and guides t
 
 > A toolkit for architecting and constructing modular front-end user-interfaces
 
+[Github](#TODO) | [NPM](#TODO) | [Homepage](#TODO) | [Wiki](#TODO)
+
 ### Synergy
 
 <img height="56px" src="http://www.onenexus.io/synergy/github-logo.png" />
 
 > A front-end framework for creating modular, configurable and scalable UI components
+
+[Github](#TODO) | [NPM](#TODO) | [Wiki](#TODO)
 
 ### sQuery
 
@@ -115,11 +119,15 @@ With these roles in mind, the goal of One-Nexus is to provide tools and guides t
 
 > Interact with DOM elements that follow the Synergy naming convention
 
+[Github](#TODO) | [NPM](#TODO) | [Wiki](#TODO)
+
 ### Lucid
 
 <img height="66px" src="http://www.onenexus.io/lucid/images/lucid-logo.png" />
 
 > A set of Higher-Order Components for rendering UI elements that follow the Synergy naming convention
+
+[Github](#TODO) | [NPM](#TODO) | [Wiki](#TODO)
 
 ### Polymorph
 
@@ -127,14 +135,20 @@ With these roles in mind, the goal of One-Nexus is to provide tools and guides t
 
 > Style DOM elements that follow the Synergy naming convention (including BEM) using JavaScript
 
+[Github](#TODO) | [NPM](#TODO) | [Wiki](#TODO)
+
 ### PAX5
 
 <img height="56px" src="http://www.onenexus.io/pax5/images/pax5-logo.png" />
 
 > A UI grid-system for React applications, styled with Polymorph
 
+[Github](#TODO) | [NPM](#TODO) | [Wiki](#TODO)
+
 ### Cell
 
 <img height="80px" src="http://onenexus.io/cell/images/cell-logo.png" />
 
 > Style DOM elements that follow the Synergy naming convention (including BEM) using Sass
+
+[Github](#TODO) | [NPM](#TODO) | [Wiki](#TODO)
