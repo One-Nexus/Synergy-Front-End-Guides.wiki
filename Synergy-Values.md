@@ -8,13 +8,13 @@ Synergy is a philosophy created to help lead to the creation of scalable UI prod
 
 Synergy values include:
 
-1. [Separation of concerns](#separation-of-concerns)
-2. [Project architecture](#)
-3. [Naming convention](#)
-4. [Code quality](#)
-5. [Developer Experience (DX)](#)
-6. [Documentation](#)
-7. [DOM Window contract](#)
+1. [Separation of concerns](#1-separation-of-concerns)
+2. [Project architecture](#2-project-architecture)
+3. [Naming convention](#3-naming-convention)
+4. [Code quality](#4-code-quality)
+5. [Developer Experience (DX)](#5-developer-experience-dx)
+6. [Documentation](#6-documentation)
+7. [DOM Window contract](#7-dom-window-contract)
 
 ## 1. Separation of Concerns
 
@@ -200,9 +200,9 @@ modifier-name: 'large'
 
 There is no substitute for consistency, so getting your team to agree upon a single convention is more important than the convention you ultimately choose - it's difficult to strictly follow an established convention and yield bad results (but not impossible). Other popular naming conventions include:
 
-* [OOCSS](#TODO)
-* [SMACSS](#TODO)
-* [ITCSS](#TODO)
+* [OOCSS](https://www.smashingmagazine.com/2011/12/an-introduction-to-object-oriented-css-oocss/)
+* [SMACSS](https://smacss.com/)
+* [ITCSS](https://www.xfive.co/blog/itcss-scalable-maintainable-css-architecture/)
 
 ## 4. Code Quality
 
