@@ -226,7 +226,7 @@ Having a code styleguide is important as it ensure that the code you write is co
 
 ## 5. Developer Experience (DX)
 
-Developer Experience (DX) is the concept of applying UX principles in the context of API development. Developers *are* users at the end of the day, users of APIs. A really basic example of good DX vs bad DX would be allowing the user of your code to pass a date in various formats, with your code working under the hood to serialize it, instead of forcing the user to enter it in a specific format. This is why the concept of API-driven-development (or ADD) is appealing as it ensure your APIs are written first, highlighting any issues with usability that may have otherwise gone un-noticed, requiring a code-refactor.
+Developer Experience (DX) is the concept of applying UX principles in the context of API development. Developers *are* users at the end of the day, users of APIs. A really basic example of good DX vs bad DX would be allowing the user of your code to pass a date/time/duration in various formats, with your code working under the hood to serialize it, instead of forcing the user to enter it in a specific format. This is why the concept of API-driven-development (or ADD) is appealing as it ensure your APIs are written first, highlighting any issues with usability that may have otherwise gone un-noticed, requiring a code-refactor.
 
 ## 6. Documentation
 
