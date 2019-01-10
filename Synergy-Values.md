@@ -1,26 +1,27 @@
 Most issues with front-end development arise due to inconsistencies in various areas, leading to unpredictable and difficult to debug situations, leading to codebases which become unmanageable and unmaintainable. This guide aims to bring-to-light these areas so you and your team can establish the ground rules, as well suggest sensible recommendations for each area.
 
-This guide makes no assumptions about your stack or the technology you use - because it is irrelevant. At the end of the day, technologies and frameworks are just tools to help get the job done, but unless your team is consistent with the below areas, no technology or framework will save your codebase, so it's important that you and your team are on the same page from the get-go.
+This guide makes no assumptions about your stack or the technology you use - because it is irrelevant. At the end of the day, technologies and frameworks are just tools to help get the job done, but unless your team is consistent where it matters, no technology or framework will save your codebase, so it's important that you and your team are on the same page from the get-go.
 
 ###### Synergy
 
-Synergy is a philosophy created to help lead to the creation of scalable UI products. It's core value is to isolate and reduce a UI into logical and meaningful domains to have a completely modular structure. One-Nexus provides tools to apply the Synergy philosophy to your website or webapp, but since Synergy is just a philosophy, you can can adhere to its values whilst using any tools or technologies.
+Synergy is a philosophy created to help lead to the creation of scalable UI products. It's core value is to isolate and reduce a UI into logical and meaningful domains to allow for a completely modular structure. [One-Nexus provides tools](https://github.com/One-Nexus) to apply the Synergy philosophy to your website or webapp, but since Synergy is just a philosophy, you can can adhere to its values whilst using any tools or technologies.
 
 Synergy values include:
 
-1. [Separation of concerns](#)
+1. [Separation of concerns](#separation-of-concerns)
 2. [Project architecture](#)
 3. [Naming convention](#)
 4. [Code quality](#)
-5. [Documentation](#)
-6. [DOM Window contract](#)
+5. [Developer Experience (DX)](#)
+6. [Documentation](#)
+7. [DOM Window contract](#)
 
-## Separation of Concerns
+## 1. Separation of Concerns
 
-Understanding how and when concerns should be separated is probably the most important aspect when developing software of any kind. Without a sensible separation of concerns, your whole project will never be able to stand on its own two feet. When deciding to separate concerns, it can be difficult to choose criteria on which to separate them. Some of the concerns when dealing with website/webapp code might be:
+Understanding how and when concerns should be separated is probably the most important aspect when developing software of any kind. Without a sensible separation of concerns, your whole project will never be able to stand on its own two feet. When concerns become separated, it's not always by design, and it can be difficult to un-separate them again when it doesn't work out, so it's important to acknowledge your top concerns before starting anything. When deciding to separate concerns, it can be difficult to choose criteria on which to separate them. Some of the concerns when dealing with website/webapp code might be:
 
-* file types/technology (`.js`, `.scss`, `.json`, `.hbs` etc...)
-* environment (server/client side)
+* file types/technology (`.js`, `.scss`, `.json`, `.jsx` etc...)
+* environment (e.g. server/client side)
 * logic
 * presentation
 * accessibility
@@ -29,7 +30,7 @@ Understanding how and when concerns should be separated is probably the most imp
 * distributing/sharing
 * complexity
 
-And some of our goals when dealing with website/webapp code might be to create a product that is:
+And some goals when dealing with website/webapp code might be to create a product that is:
 
 * maintainable
 * scalable
@@ -39,9 +40,9 @@ And some of our goals when dealing with website/webapp code might be to create a
 
 The nature of the goals and concerns means they are all intertwined into one confusing mess, so deciding how to cut and slice this mess is naturally a confusing process. With these concerns and goals considered, it should guide you into thinking about how to separate the concerns of your website/webapp. Decide how much weight each concern should hold, and compare your options.
 
-It's likely you've already made a crucial separation of concerns, and that is separating your front-end code from your back-end code. This separation of concern is probably the most common example for websites/webapps, to the extent that many projects even have separate repositories for their front and back end code. Think about the reasons why this separation makes sense. At the highest level, what is the biggest concern? The environment? Since this separation is fairly well ingrained within the industry, the only assumption this guide makes is that your front-end code is isolated from your back-end code, hence the name "Front-End Guide".
+It's likely you've already made a crucial separation of concerns, and that is separating your front-end code from your back-end code. This separation of concern is probably the most common example for websites/webapps, to the extent that many projects even have separate repositories for their front and back end code. Think about the reasons why this separation makes sense. At the highest level, what is the biggest concern? The environment? Since this separation is fairly well ingrained within the industry ([though it's being challenged](https://micro-frontends.org/)), the only assumption this guide makes is that your front-end code is isolated from your back-end code.
 
-For the sake of argument, our hypothetical example project is its own repository with implied `src` and `dist` directories, and we will be focusing on the `src` directory.
+For the sake of argument, our hypothetical example project will be its own repository with implied `src` and `dist` directories, and we will be focusing on the `src` directory.
 
 Within the front-end realm, traditionally the next most significant relationship to be concerned about has been that of logic and presentation.
 
@@ -59,7 +60,7 @@ src/
 
 Each module would contain the relevant front-end assets required to be able to render as expected, whatever technologies they may be. Now that we understand how and why we should choose to separate our concerns, we can apply these concepts to create the rest of our project architecture.
 
-## Project Architecture
+## 2. Project Architecture
 
 Perhaps the next most important aspect is the way you and your team organize the various files and folders that compose your project's front-end (which should largely be the result of how you separate your concerns). Given that the concerns on which to base the architecture will be weighted differently depending on various factors that will be unique to you and your project, there is no single holy-grail approach, but if we can agree what the goals for our architecture should be, it may be easy to agree whether or not a given architecture is solid, and it may be possible to agree on a generic, flexible architecture that would suit the average project as a starting point.
 
@@ -80,13 +81,13 @@ src/
 |--modules/
 ```
 
-At this point, the consideration is whether or not we can contain all of our front-end code within separate modules within this `modules` directory. The likely answer is "no", but for now we might as well roll with an answer of "yes".
+At this point, the consideration is whether or not we can contain all of our front-end code within separate modules within this `modules` directory. The likely answer is "no", but for now let's roll with an answer of "yes".
 
 Looking inside the `modules` directory, how to group your modules (or components) is where it starts to get quite subjective, so let's look at what our goal should be. We want to be able to create user-interfaces with our modules, with as much reusability and as little effort as possible. The goal could be extended to include keeping the number of modules down to a minimum so long as they're kept DRY. Having a lot of modules might seem helpful and practical, but if we can drop an existing module whilst satisfying the rest of our goals then we should do it.
 
 With this in mind, the ideal result would be a collection of generic reusable modules that could be adapted and extended to satisfy any design/UI requirement. The reality would however most likely result in requiring at least several non-generic specific modules that may only ever be used once, but let's still roll with the ideal scenario, as it means we don't have to make an assumption about how to group our modules (which as previously mentioned is quite subjective).
 
-Here's a list, in alphabetical order, of some UI modules:
+Here's a list, in alphabetical order, of some common UI modules:
 
 * Accordion
 * Alert-Bar
@@ -120,7 +121,7 @@ Here's a list, in alphabetical order, of some UI modules:
 
 For our example project we will assume that this is the entire list of modules for our project, and that we can create our entire UI using only these modules (but not necessarily only the code within these modules...).
 
-So far we haven't had to create anything along side our `modules` directory, but we need a place *include* these modules we've just created. If your website/webapp was extremely basic and just had one page/view, you may not need any other directories as you could have a root `index.html` and `app.js` alongside the `modules` directory. But in the more likely scenario your website/webapp has more than one page/view, this is probably the next biggest concern, leaving us with:
+So far we haven't had to create anything along side our `modules` directory, but we need a place *include* these modules we've just created. You might choose to even have a separate repository for your UI components, isolated from any application data, but even still you would likely want somewhere to create static prototypes of your views, leaving us with:
 
 ```
 src/
@@ -155,13 +156,13 @@ src/
 |--tools/
 ```
 
-Once you strip away the technologies that once dictated your architecture and re-build it from the ground up using more sensible and flexible concerns, we are left with what feels like a comfortable starting point that could be used for most projects. Any changes beyond this will largely be influenced by the technologies you end up using as well as many other factors, but by sticking to this general guide you should always be in a decent position. If you're having to change your goals because of the technologies you're using, maybe you're using the wrong technology. Choose the technologies that allow you to build what you need in a way that suits your goals.
+Once you strip away the technologies that once dictated your architecture and re-build it from the ground up using more sensible and flexible concerns, we are left with what feels like a comfortable starting point that could be used for most projects' UI. Any changes beyond this will largely be influenced by the technologies you end up using as well as many other factors, but by sticking to this general guide you should always be in a decent position. If you're having to change your goals because of the technologies you're using, maybe you're using the wrong technology. Choose the technologies that allow you to build what you need in a way that suits your goals.
 
-## Naming Convention
+## 3. Naming Convention
 
 A crucial aspect to a maintainable front-end code-base is the naming convention you use for your UI modules/components. If nothing else, having a solid convention that your entire team adheres to is likely enough to significantly impact your team's productivity, as it will shape how your team think about the UI, naturally pushing it to a more modular state.
 
-If we're assuming our website/webapp is made-up of of screens, which are made up of modules, what are modules made up of? At this point various realms and contexts are polluted with similar words, so without taking these into account and going purely off whatever word seems to have the most suitable definition, *modules* are made up of *components*. For example, you may have an `accordion` module that is composed of `panel` components, which in turn may be composed of `title` and `content` components. So in theory, with the correct structure and naming convention, any HTML element in the DOM would either be a module or a component of a module (or a component of a component).
+If we're assuming our website/webapp is made-up of of screens, which are made up of modules, what are modules made up of? At this point various realms and contexts in the industry are polluted with similar words, so without taking these into account and going purely off whatever word seems to have the most suitable definition, *modules* are made up of *components*. For example, you may have an `accordion` module that is composed of `panel` components, which in turn may be composed of `title` and `content` components. So in theory, with the correct structure and naming convention, any HTML element in the DOM would either be a module or a component of a module (or a component of a component).
 
 ### Synergy Naming Convention
 
@@ -203,24 +204,42 @@ There is no substitute for consistency, so getting your team to agree upon a sin
 * [SMACSS](#TODO)
 * [ITCSS](#TODO)
 
-## Code styleguide
+## 4. Code Quality
 
-@TODO - mention unit testing, code reviews and git hooks etc
+There are many things that can and should be done to ensure good code quality in a project, such as unit-testing, code-reviews and using something like [Git Hooks](https://git-scm.com/book/en/v2/Customizing-Git-Git-Hooks) to ensure that only code that meets a certain quality can be committed to your repository.
+
+### Code Styleguide
 
 Having a code styleguide is important as it ensure that the code you write is consistent, hence more predictable and maintainable. When the same codebase contains multiple conventions and standards it starts to become easy to lose control of. Whatever languages and technologies you're using, there will likely already be established styleguides for them, or you may decide a custom one is more appropriate. As long as everyone is following the same styleguide, that's the most important thing. 
 
-### JavaScript
+#### JavaScript
 
 * One of the most popular JavaScript styleguides is the [Airbnb JavaScript Style Guide](https://github.com/airbnb/javascript)
 
-### CSS/Sass
+#### CSS/Sass
 
 * Airbnb also have a [CSS/Sass styleguide](https://github.com/airbnb/css)
 
-### React/JSX
+#### React/JSX
 
 * Airbnb also have a [JSX Styleguide](https://github.com/airbnb/javascript/tree/master/react)
 
-## DOM Window Agreement
+## 5. Developer Experience (DX)
 
-The Dom Window Agreement is a Synergy convention which dictates that all websites adhering to Synergy will expose `Synergy` to the `Window` object making it available as a global variable, meaning `window.Synergy` will never be `undefined`. This can just be an empty object, but the various One-Nexus tools that use Synergy all share the same configuration by looking to this object, to get things like the namespace component/modifier glue. The agreement allows for separate tools to talk to each other and share configuration at runtime.
+Developer Experience (DX) is the concept of applying UX principles in the context of API development. Developers *are* users at the end of the day, users of APIs. A really basic example of good DX vs bad DX would be allowing the user of your code to pass a date in various formats, with your code working under the hood to serialize it, instead of forcing the user to enter it in a specific format. This is why the concept of API-driven-development (or ADD) is appealing as it ensure your APIs are written first, highlighting any issues with usability that may have otherwise gone un-noticed, requiring a code-refactor.
+
+## 6. Documentation
+
+Documentation is vastly underrated - well documented code can potentially save weeks of time, but it's difficult to do well. Documentation should always be straightforward and easy to understand, providing as much context as needed. Not everyone using your code will have the same knowledge as you, so try to avoid making too many assumptions about what the user will know. For example, don't simply say something like "run `build app` to build the app" as the only piece of information - mention where the command needs to be run from etc, and instead of saying "install SomeProgram", provide steps on how to install the program, and provide version numbers and anything else of relevance. If a user gets stuck because something doesn't make sense, the documentation is useless to them. A documented module is arguably more valuable than a tested module.
+
+Key things to be documented are:
+
+* Setup/installation
+* Running/testing
+* UI components
+* Dependencies
+* Integration
+
+## 7. DOM Window Contract
+
+The Dom Window Contract is a Synergy convention which dictates that all websites adhering to Synergy will expose `Synergy` to the `Window` object making it available as a global variable, meaning `window.Synergy` will never be `undefined`. This can just be an empty object, but the various One-Nexus tools that use Synergy all share the same configuration by looking to this object, to get things like the namespace component/modifier glue. The agreement allows for separate tools to talk to each other and share configuration at runtime.
