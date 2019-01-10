@@ -87,3 +87,66 @@ Any change to the styleguide should be a fully thought out one, and not haphazar
 Hopefully this guide has highlighted the benefits of front-end styleguides, and shown how dedicating the time to maintaining one can pay off in the long run. Many companies have found great success by having their own styleguide, and they don't necessarily have to only be for huge tech companies. It's not too farfetched to argue that a team consisting of 3 front-end developers could increase productivity by having 1 person dedicated to maintaining a front-end styleguide whilst the other 2 use it to develop features.
 
 With this conclusion in mind, the goal of One-Nexus is provide tools for helping you create your own front-end styleguide, as well as providing a front-end styleguide boilerplate complete with a UI component library.
+
+###### Further reading:
+
+* [Front End Roles at Scale: Front End vs UI](Front-End-Roles-at-Scale:-Front-End-vs-UI)
+* [Front-End Roles at Scale: Agile/SCRUM?](Front-End-Roles-at-Scale:-SCRUM)
+
+## UI Tools
+
+### One-Nexus
+
+<img src="https://raw.githubusercontent.com/esr360/One-Nexus/master/src/ui/images/logo.png" width="270">
+
+> A toolkit for architecting and constructing modular front-end user-interfaces
+
+[Github](https://github.com/esr360/One-Nexus) | [NPM](https://www.npmjs.com/package/one-nexus) | [Homepage](http://onenexus.io) | [Wiki](https://github.com/esr360/One-Nexus/wiki)
+
+### Synergy
+
+<img height="56px" src="http://www.onenexus.io/synergy/github-logo.png" />
+
+> A front-end framework for creating modular, configurable and scalable UI components
+
+[Github](https://github.com/esr360/Synergy) | [NPM](https://www.npmjs.com/package/Synergy) | [Wiki](https://github.com/esr360/Synergy/wiki)
+
+### sQuery
+
+<img height="56px" src="http://www.onenexus.io/squery/images/squery-logo.png?v=2" />
+
+> Interact with DOM elements that follow the Synergy naming convention
+
+[Github](https://github.com/One-Nexus/sQuery) | [NPM](#TODO) | [Wiki](https://github.com/One-Nexus/sQuery/wiki)
+
+### Lucid
+
+<img height="66px" src="http://www.onenexus.io/lucid/images/lucid-logo.png" />
+
+> A set of Higher-Order Components for rendering UI elements that follow the Synergy naming convention
+
+[Github](https://github.com/One-Nexus/Lucid) | [NPM](#TODO) | [Wiki](https://github.com/One-Nexus/Lucid/wiki)
+
+### Polymorph
+
+<img height="56px" src="http://www.onenexus.io/polymorph/images/polymorph-logo.png" />
+
+> Style DOM elements that follow the Synergy naming convention (including BEM) using JavaScript
+
+[Github](https://github.com/One-Nexus/Polymorph) | [NPM](#TODO) | [Wiki](https://github.com/One-Nexus/Polymorph/wiki)
+
+### PAX5
+
+<img height="56px" src="http://www.onenexus.io/pax5/images/pax5-logo.png" />
+
+> A UI grid-system for React applications, styled with Polymorph
+
+[Github](https://github.com/One-Nexus/PAX5) | [NPM](#TODO) | [Wiki](https://github.com/One-Nexus/PAX5/wiki)
+
+### Cell
+
+<img height="80px" src="http://onenexus.io/cell/images/cell-logo.png" />
+
+> Style DOM elements that follow the Synergy naming convention (including BEM) using Sass
+
+[Github](https://github.com/One-Nexus/Cell) | [NPM](#TODO) | [Wiki](https://github.com/One-Nexus/Cell/wiki)
