@@ -166,7 +166,7 @@ If we're assuming our website/webapp is made-up of of screens, which are made up
 
 ### Synergy Naming Convention
 
-> The Synergy naming convention is more or less identical to [BEM](https://en.bem.info/methodology/key-concepts/), just with different defaults and keywords - so for brevity and lack of wanting to re-invent the wheel, it is recommended to read more about BEM to understand the motivations behind and benefits of the convention. The main difference is that in Synergy, what is referred to as a `module` is referred to as a `block` in BEM, and what's referred to as a `component` in Synergy is referred to an `Element` in BEM.
+> The Synergy naming convention is more or less identical to [BEM](https://en.bem.info/methodology/key-concepts/) (in terms of theory/philosophy; not in practice), just with different defaults and keywords - so for brevity and lack of wanting to re-invent the wheel, it is recommended to read more about BEM to understand the motivations behind and benefits of the convention. The main difference is that in Synergy, what is referred to as a `module` is referred to as a `block` in BEM, and what's referred to as a `component` in Synergy is referred to an `Element` in BEM.
 
 The naming convention used by Synergy and Synergy projects follows the following structure:
 
