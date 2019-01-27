@@ -28,7 +28,7 @@ With all these realms in mind, each realm might be responsible for delivering th
 
 * Design styleguide (design/UX)
 * UI component library (UI)
-* Application views (client/API)
+* Application views (frontend)
 * Back-end system (backend)
 
 Whilst there's no real reason to assume a front-end developer can't maintain the UI component library whilst also being responsible for implementing it and integrating it with the backend API, the recommendation will be that they shouldn't. Essentially, the creation of the library and the implementation of the library will be considered separate roles undertaken by separate people.
