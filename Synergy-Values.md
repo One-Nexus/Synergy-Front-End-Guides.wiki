@@ -14,7 +14,7 @@ Synergy values include:
 4. [Code quality](#4-code-quality)
 5. [Developer Experience (DX)](#5-developer-experience-dx)
 6. [Documentation](#6-documentation)
-7. [DOM Window contract](#7-dom-window-contract)
+7. [Synergy contract](#7-dom-window-contract)
 
 ## 1. Separation of Concerns
 
@@ -234,7 +234,7 @@ Quite simply, DX is about making the developer do as little work as possible to 
 
 Documentation is vastly underrated - well documented code can potentially save weeks of time, but it's difficult to do well. Documentation should always be straightforward and easy to understand, providing as much context as needed. Not everyone using your code will have the same knowledge as you, so try to avoid making too many assumptions about what the user will know. For example, don't simply say something like "run `build app` to build the app" as the only piece of information - mention where the command needs to be run from etc, and instead of saying "install SomeProgram", provide steps on how to install the program, and provide version numbers and anything else of relevance. If a user gets stuck because something doesn't make sense, the documentation is useless to them. A documented module is arguably more valuable than a tested module.
 
-Key things to be documented are:
+Key things to be documented include:
 
 * Setup/installation
 * Running/testing
@@ -242,6 +242,35 @@ Key things to be documented are:
 * Dependencies
 * Integration
 
-## 7. DOM Window Contract
+## 7. Synergy Contract
 
-The Dom Window Contract is a Synergy convention which dictates that all websites adhering to Synergy will expose `Synergy` to the `Window` object making it available as a global variable, meaning `window.Synergy` will never be `undefined`. This can just be an empty object, but the various One-Nexus tools that use Synergy all share the same configuration by looking to this object, to get things like the namespace component/modifier glue. The agreement allows for separate tools to talk to each other and share configuration at runtime.
+The Synergy Contract is a Synergy convention which dictates that all websites adhering to Synergy will expose `Synergy` to the `Window` object making it available as a global variable, meaning `window.Synergy` will never be `undefined`. This can just be an empty object, but the various One-Nexus tools that use Synergy all share the same configuration by looking to this object, to get things like the namespace component/modifier glue. The agreement allows for separate tools to talk to each other and share configuration at runtime. To satisfy the contract, it can be as simple as adding this before importing any code:
+
+```js
+window.Synergy = window.Synergy || {};
+```
+
+Another useful convention that is part of the Synergy Contract is setting a `SYNERGY` property on `process.env` when building applications using Node.js.
+
+For example this can be done in Webpack by adding to the `plugins` section:
+
+```js
+new webpack.DefinePlugin({
+    'process.env': {
+        SYNERGY: true
+    }
+})
+```
+
+This can have many uses; one thing it has proven useful for is when developing One-Nexus tools where certain dependencies that exist in [`Synergy`](#TODO) would otherwise be required by the user (who may not be using Synergy); so when building the tools with Node.js there is a check for `process.env.SYNERGY` - if it exists then the dependency is not included with the tool when building (as it already exists in the build).
+
+###### Example
+
+```js
+if (process.env.SYNERGY) {
+    extendedConfig = Synergy.config(defaults, custom);
+} 
+else {
+    extendedConfig = require('deep-extend')(defaults, custom);
+}
+```
