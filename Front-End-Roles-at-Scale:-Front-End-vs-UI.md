@@ -42,7 +42,7 @@ As well as all the other goals previously laid out, several other considerations
 * DX of components
 * Testing of components
 
-Not taking into account that these considerations all require specific skills and disciplines (though it's an important point to note), arguably satisfying all of these considerations to a high standard is a full-time job in and of itself. This is why third-party UI component libraries are so popular; they offer an out-the-box solution to something that should otherwise require another employee.
+Not taking into account that these considerations all require specific skills and disciplines (though it's an important point to note), arguably satisfying all of these considerations to a high standard is a full-time job in and of itself simply down to how long it would take. This is why third-party UI component libraries are so popular; they offer an out-the-box solution to something that should otherwise require another employee.
 
 From this, the conclusion is that a UI developer is someone who builds/maintains a UI component library, creates prototypes and works closely with design/UX, whereas a client-side developer/front-end API developer is someone who integrates the component library with the backend API, and works more closely with the back-end developers. Remember that this separation of concerns with regards to front-end development is recommended to allow a team to be as productive as possible in a normal working schedule, and predominantly affects larger teams/projects.
 
