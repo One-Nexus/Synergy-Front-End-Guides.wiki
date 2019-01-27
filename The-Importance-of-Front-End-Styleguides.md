@@ -82,7 +82,7 @@ Realistically, in large teams the maintenance of the front-end styleguide can be
 * DX of components
 * Testing of components
 
-Any change to the styleguide should be a fully thought out one, and not haphazardly added to satisfy a single use-case. At first it may seem like minor changes take more time as they have to go through the proper processes, but over time as the styleguide matures much less time is spent fixing UI issues.
+Any change to the styleguide should be a fully thought out one, and not haphazardly added to satisfy a single use-case. At first it may seem like minor changes take more time as they have to go through the proper processes, but over time as the styleguide matures much less time is spent fixing UI issues in the long-term.
 
 ## Conclusion
 
