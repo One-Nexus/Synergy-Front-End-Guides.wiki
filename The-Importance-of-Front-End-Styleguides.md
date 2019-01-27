@@ -88,7 +88,7 @@ Any change to the styleguide should be a fully thought out one, and not haphazar
 
 Hopefully this guide has highlighted the benefits of front-end styleguides, and shown how dedicating the time to maintaining one can pay off in the long run. Many companies have found great success by having their own styleguide, and they don't necessarily have to only be for huge tech companies. It's not too farfetched to argue that a team consisting of 3 front-end developers could increase productivity by having 1 person dedicated to maintaining a front-end styleguide whilst the other 2 use it to develop features.
 
-With this conclusion in mind, the goal of One-Nexus is provide tools for helping you create your own front-end styleguide, as well as providing a front-end styleguide boilerplate complete with a UI component library.
+With this conclusion in mind, the goal of One-Nexus is provide tools for helping you create your own front-end styleguides, as well as providing a front-end styleguide boilerplate complete with a UI component library.
 
 ###### Further reading:
 
