@@ -71,7 +71,7 @@ Ensure that any installation/build steps are documented in a `README` file and t
 
 ### Maintenance
 
-Realistically, in large teams the maintenance of the front-end styleguide can be a full-time job, and depending on the size of the team/project may even have several people working full time on maintenance. The following points are taken from the [Front End Roles at Scale: Front End vs UI](Front-End-Roles-at-Scale:-Front-End-vs-UI) guide, and highlight some of the responsibilities for maintaining a front-end styleguide:
+Realistically, in large teams the maintenance of the front-end styleguide can be a full-time job, and depending on the size of the team/project may even have several people working full time on maintenance. Ensure you have the resources to maintain your own styleguide before setting out to create one; for an out-the-box boilerplate solution see [One-Nexus](#TODO). The following points are taken from the [Front End Roles at Scale: Front End vs UI](Front-End-Roles-at-Scale:-Front-End-vs-UI) guide, and highlight some of the responsibilities for maintaining a front-end styleguide:
 
 * Adheration to design styleguide
 * Prototype implementations of components
