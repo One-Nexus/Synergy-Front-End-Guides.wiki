@@ -24,7 +24,7 @@ The front-end realm may seep into the back-end realm in the form of API integrat
 
 This is where the term "UI" comes into play. The "UI" can be thought of as the visual "look and feel" of how content/data is presented and how it is interacted with by the user, and is essentially the bridge between the design/UX realm and the front-end realm, for all intents and purposes. The bridge between the front-end realm and the back-end realm can be thought of as the API; how data is retrieved from and/or sent to the server by the client.
 
-With all these realms in mind, each realm might be responsible for producing the following in a project, taking into account the goals laid out earlier:
+With all these realms in mind, each realm might be responsible for delivering the following in a project, taking into account the goals laid out earlier:
 
 * Design styleguide (design/UX)
 * UI component library (UI)
