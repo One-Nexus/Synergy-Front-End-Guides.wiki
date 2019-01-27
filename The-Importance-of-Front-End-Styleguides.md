@@ -38,6 +38,8 @@ Before reading this section it is recommended to read the [Synergy Values](https
 
 This section will focus more on the theory behind creating/maintaining front-end styleguides as opposed to the practice/technicalities.
 
+Ensure you have the resources to maintain your own styleguide before setting out to create one as maintenance can be a full-time job; for an out-the-box boilerplate solution see [One-Nexus](#TODO).
+
 ### Project Architecture
 
 Remember that a front-end styleguide is a deliverable; it should ideally be its own repository with its own development tools. As mentioned in the [Synergy Values article](Synergy-Values#2-project-architecture), a general starting point for a front-end styleguide is the following project structure: 
@@ -71,7 +73,7 @@ Ensure that any installation/build steps are documented in a `README` file and t
 
 ### Maintenance
 
-Realistically, in large teams the maintenance of the front-end styleguide can be a full-time job, and depending on the size of the team/project may even have several people working full time on maintenance. Ensure you have the resources to maintain your own styleguide before setting out to create one; for an out-the-box boilerplate solution see [One-Nexus](#TODO). The following points are taken from the [Front End Roles at Scale: Front End vs UI](Front-End-Roles-at-Scale:-Front-End-vs-UI) guide, and highlight some of the responsibilities for maintaining a front-end styleguide:
+Realistically, in large teams the maintenance of the front-end styleguide can be a full-time job, and depending on the size of the team/project may even have several people working full time on maintenance. The following points are taken from the [Front End Roles at Scale: Front End vs UI](Front-End-Roles-at-Scale:-Front-End-vs-UI) guide, and highlight some of the responsibilities for maintaining a front-end styleguide:
 
 * Adheration to design styleguide
 * Prototype implementations of components
