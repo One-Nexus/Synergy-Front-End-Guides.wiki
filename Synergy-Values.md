@@ -267,6 +267,8 @@ This can have many uses; one thing it has proven useful for is when developing O
 ###### Example
 
 ```js
+let extendedConfig;
+
 if (process.env.SYNERGY) {
     extendedConfig = Synergy.config(defaults, custom);
 } 
