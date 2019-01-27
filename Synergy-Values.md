@@ -262,7 +262,7 @@ new webpack.DefinePlugin({
 })
 ```
 
-This can have many uses; one thing it has proven useful for is when developing One-Nexus tools where certain dependencies that exist in [`Synergy`](#TODO) would otherwise be required by the user (who may not be using Synergy); so when building the tools with Node.js there is a check for `process.env.SYNERGY` - if it exists then the dependency is not included with the tool when building (as it already exists in the build).
+This can have many uses; one thing it has proven useful for is when developing One-Nexus tools where certain dependencies that exist in [Synergy](#TODO) would otherwise be required by the user (who may not be using Synergy); so when building the tools with Node.js there is a check for `process.env.SYNERGY` - if it exists then the dependency is not included with the tool when building (as it already exists in the build).
 
 ###### Example
 
@@ -280,3 +280,5 @@ else {
     extendedConfig = require('deep-extend')(defaults, custom);
 }
 ```
+
+The Synergy Contract is an open contract that should be defined on a per-project basis (i.e it doesn't dictate that all projects must expose the `deep-extend` package to `Synergy.config`, that is just part of the contract for the [Synergy package](#TODO) itself).
