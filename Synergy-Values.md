@@ -14,7 +14,7 @@ Synergy values include:
 4. [Code quality](#4-code-quality)
 5. [Developer Experience (DX)](#5-developer-experience-dx)
 6. [Documentation](#6-documentation)
-7. [Synergy contract](#7-dom-window-contract)
+7. [Synergy contract](#7-synergy-contract)
 
 ## 1. Separation of Concerns
 
