@@ -270,9 +270,13 @@ This can have many uses; one thing it has proven useful for is when developing O
 let extendedConfig;
 
 if (process.env.SYNERGY) {
+    // In Synergy environments `Synergy.config` is an alias for
+    // the `deep-extend` package, so we don't `require` it
     extendedConfig = Synergy.config(defaults, custom);
 } 
 else {
+    // Otherwise we don't expect `Synergy.config` to exist, so we
+    // `require` the package to include it in the bundle
     extendedConfig = require('deep-extend')(defaults, custom);
 }
 ```
