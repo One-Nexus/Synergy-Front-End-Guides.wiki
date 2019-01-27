@@ -282,3 +282,5 @@ else {
 ```
 
 The Synergy Contract is an open contract that should be defined on a per-project basis (i.e it doesn't dictate that all projects must expose the `deep-extend` package to `Synergy.config`, that is just part of the contract for the [Synergy package](#TODO) itself).
+
+In essence, the Synergy Contract is a defined list of what should be expected to exist globally in any given environment. The contract means you never have to do things like `if (typeof Synergy.config === 'function')` if the contract states that `Synergy.config` is a function that exists.
