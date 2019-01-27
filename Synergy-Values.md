@@ -244,7 +244,9 @@ Key things to be documented include:
 
 ## 7. Synergy Contract
 
-The Synergy Contract is a Synergy convention which dictates that all websites adhering to Synergy will expose `Synergy` to the `Window` object making it available as a global variable, meaning `window.Synergy` will never be `undefined`. This can just be an empty object, but the various One-Nexus tools that use Synergy all share the same configuration by looking to this object, to get things like the namespace component/modifier glue. The agreement allows for separate tools to talk to each other and share configuration at runtime. To satisfy the contract, it can be as simple as adding this before importing any code:
+The Synergy Contract is a Synergy convention which dictates that all websites adhering to Synergy will expose `Synergy` to the `Window` object making it available as a global variable, meaning `window.Synergy` will never be `undefined`. This can just be an empty object, but the various One-Nexus tools that use Synergy all share the same configuration by looking to this object, to get things like the namespace component/modifier glue. 
+
+In essence, the Synergy Contract is a defined list of what should be expected to exist globally in any given environment. In practice the contract would mean that you never have to do things like `if (typeof Synergy.config === 'function')` if the contract states that `Synergy.config` is a function that exists on the `Window` object, otherwise your application would error with something like `Uncaught ReferenceError: Synergy is not defined`. The agreement allows for separate tools to talk to each other and share configuration at runtime. To satisfy the contract, it can be as simple as adding this before importing any code:
 
 ```js
 window.Synergy = window.Synergy || {};
@@ -282,5 +284,3 @@ else {
 ```
 
 The Synergy Contract is an open contract that should be defined on a per-project basis (i.e it doesn't dictate that all projects must expose the `deep-extend` package to `Synergy.config`, that is just part of the contract for the [Synergy package](#TODO) itself).
-
-In essence, the Synergy Contract is a defined list of what should be expected to exist globally in any given environment. The contract means you never have to do things like `if (typeof Synergy.config === 'function')` if the contract states that `Synergy.config` is a function that exists.
