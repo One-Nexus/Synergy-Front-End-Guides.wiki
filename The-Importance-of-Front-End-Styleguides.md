@@ -2,7 +2,7 @@
 
 > _Front-end style guides are a modular collection of all the elements in your product’s user interface - [Nielsen Norman Group](https://www.nngroup.com/articles/front-end-style-guides/)_
 
-For the sake of argument, there isn't much difference between a front-end styleguide and a UI component library - they both set out to achieve the same goal, and that is to ensure quality and consistency in your product's UI. They also have the added bonus of improving efficiency when developing front-ends. Whatever the initial overhead of creating a front-end styleguide for your project (or implementing a third-party one), the benefits of increased long-term productivity and quality are invaluable. An important point to note is that a front-end styleguide is a _deliverable_, acting as a tool to be used by the team.
+For the sake of argument, there isn't much difference between a front-end styleguide and a UI component library - they both set out to achieve the same goal, and that is to ensure quality and consistency in your product's UI. They also have the added bonus of improving efficiency when developing front-ends. Whatever the initial overhead of creating a front-end styleguide for your project (or implementing a third-party one), the benefits of increased long-term productivity and quality are invaluable. An important point to note is that a front-end styleguide is a _deliverable_ (if you maintain your own), acting as a tool to be used by the team.
 
 > [NNGroup have a great page on front-end styleguides](https://www.nngroup.com/articles/front-end-style-guides/)
 
@@ -11,6 +11,7 @@ It would be useful to know exactly "how" having a front-end styleguide leads to 
 * maintainable
 * scalable
 * performant
+* aesthetic
 * practical
 * DRY
 
@@ -49,7 +50,6 @@ dist/
 prototypes/
 src/
 |--modules/
-|--themes/
 |--tools/
 ```
 
