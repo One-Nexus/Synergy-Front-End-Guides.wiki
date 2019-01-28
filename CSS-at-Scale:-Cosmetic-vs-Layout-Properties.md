@@ -2,7 +2,7 @@
 
 There are fundamentally two types of CSS properties: properties that control layout/structure/functionality, and properties that control the cosmetic look and feel. Knowing how and when to recognise the difference can increase the scalability of your product and the productivity of your team. Many business requirements can be satisfied by modifying only properties which are considered to be `cosmetic` (think branding); given the nature of this concern it makes sense to separate it. 
 
-So often CSS properties are slapped into production without proper consideration which is why it's difficult to achieve a maintainable and scalable CSS codebase. It would be too impractical to comment on/document every single CSS property within a UI module to explain its purpose, but with a sensible separation of properties they can be managed and maintained much more easily, allow for a more "self documented" CSS codebase.
+So often CSS properties are slapped into production without proper consideration which is why it's difficult to achieve a maintainable and scalable CSS codebase. It would be too impractical to comment on/document every single CSS property within a UI module to explain its purpose, but with a sensible separation of properties they can be managed and maintained much more easily, allowing for a more "self documented" CSS codebase.
 
 Consider a UI element with just two CSS properties:
 
@@ -55,7 +55,7 @@ So far we've just looked at two CSS properties (`display` and `color`), but it s
 
 There's actually [around 500 valid CSS properties](https://github.com/known-css/known-css-properties/blob/master/source/w3c.json), and the exact nature of whether or not the property should be considered "cosmetic" or "layout" related depends on the context in which it is used more than anything.
 
-The main objective is actually to increase productivity by moving potentially configurable properties into configuration and separating them completely from layout properties - so the real question is "could this property be changed at any point to satisfy some business requirement?". Consider whether a "non-technical" person could be given charge of changing the value of the property in question, and whether or not changing the value could break the product.
+The main objective is actually to increase productivity by moving potentially configurable properties into configuration and separating them completely from layout properties - so the real question is "is this property likely ever going to be changed more than once?" or even "could this property be changed at any point to directly satisfy some business requirement?". Consider whether a "non-technical" person could be given charge of changing the value of the property in question, and whether or not changing the value could break the product.
 
 As a rough idea, here's how some common properties may often be separated:
 
@@ -104,7 +104,7 @@ The `top`, `bottom`, `left` and `right` properties are often used for layout pur
 }
 ```
 
-...here, it wouldn't make sense to ever change the value of `top`, despite the value being continuous. More often than not it's likely that these properties should be considered `layout` properties and not `cosmetic`.
+...here, it wouldn't make sense to ever change the value of `top`, despite the value being continuous. More often than not it's likely that these properties should be considered `layout` properties and not `cosmetic`, given the nature of how they are used.
 
 ## Before/After Example
 
