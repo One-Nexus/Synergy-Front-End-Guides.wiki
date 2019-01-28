@@ -43,8 +43,8 @@ So now that we're thinking about our cosmetic CSS properties as configuration in
 ```
 modules/
 |    |- accordion/
-|    |    |- layout.scss
 |    |    |- config.json
+|    |    |- layout.scss
 ```
 
 ...with JSON being a standard format for data. From a theory point of view this is great, but from a practice point of view it isn't much use because Sass can't interpret JSON out-the-box, and JSON can't write to stylesheets. The technical "how-to" to achieve the goal set out by this article is somewhat out-of-scope; there would be a million different ways to achieve it technically, so the focus will continue to be on the theory. But just to throw it out there, all this theory is possible in practice using the [Synergy framework](#TODO) from One-Nexus.
@@ -181,10 +181,17 @@ modules/
 
 ### After
 
+```
+modules/
+|    |- accordion/
+|    |    |- config.json
+|    |    |- layout.scss
+```
+
 ###### modules/accordion/layout.scss
 
 ```scss
-@import 'assets/configuration.json';
+@import 'assets/config.json';
 
 @mixin accordion($custom: ()) {
     $config: config($accordion, $custom);
@@ -265,7 +272,7 @@ If the concept still doesn't make sense, consider the same concept with the conf
 Now in `accordion.scss` you might have something like:
 
 ```scss
-@import 'assets/configuration.json';
+@import 'assets/config.json';
 
 @mixin accordion($custom: ()) {
     $config: config($accordion, $custom);
