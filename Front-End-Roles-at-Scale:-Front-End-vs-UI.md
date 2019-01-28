@@ -93,14 +93,12 @@ In summary, the tangible roles that have been recognised to encompass "front-end
 * Ensure code is secure
 * General debugging
 
-With these roles in mind, the goal of One-Nexus is to provide tools and guides to facilitate front-end developers.
-
 ###### Further reading:
 
 * [Front-End Roles at Scale: Agile/SCRUM?](#TODO)
 * [The Importance of UI Styleguides](#TODO)
 
-## UI Tools
+## One-Nexus UI Tools
 
 ### One-Nexus
 
