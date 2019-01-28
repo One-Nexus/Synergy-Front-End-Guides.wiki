@@ -108,6 +108,8 @@ In summary, the tangible roles that have been recognised to encompass "front-end
 
 [Github](https://github.com/esr360/One-Nexus) | [NPM](https://www.npmjs.com/package/one-nexus) | [Homepage](http://onenexus.io) | [Wiki](https://github.com/esr360/One-Nexus/wiki)
 
+----
+
 ### Synergy
 
 <img height="56px" src="http://www.onenexus.io/synergy/github-logo.png" />
@@ -115,6 +117,8 @@ In summary, the tangible roles that have been recognised to encompass "front-end
 > A front-end framework for creating modular, configurable and scalable UI components
 
 [Github](https://github.com/esr360/Synergy) | [NPM](https://www.npmjs.com/package/Synergy) | [Wiki](https://github.com/esr360/Synergy/wiki)
+
+----
 
 ### sQuery
 
@@ -124,6 +128,8 @@ In summary, the tangible roles that have been recognised to encompass "front-end
 
 [Github](https://github.com/One-Nexus/sQuery) | [NPM](#TODO) | [Wiki](https://github.com/One-Nexus/sQuery/wiki)
 
+----
+
 ### Lucid
 
 <img height="66px" src="http://www.onenexus.io/lucid/images/lucid-logo.png" />
@@ -131,6 +137,8 @@ In summary, the tangible roles that have been recognised to encompass "front-end
 > A set of Higher-Order Components for rendering UI elements that follow the Synergy naming convention
 
 [Github](https://github.com/One-Nexus/Lucid) | [NPM](#TODO) | [Wiki](https://github.com/One-Nexus/Lucid/wiki)
+
+----
 
 ### Polymorph
 
@@ -140,6 +148,8 @@ In summary, the tangible roles that have been recognised to encompass "front-end
 
 [Github](https://github.com/One-Nexus/Polymorph) | [NPM](#TODO) | [Wiki](https://github.com/One-Nexus/Polymorph/wiki)
 
+----
+
 ### PAX5
 
 <img height="56px" src="http://www.onenexus.io/pax5/images/pax5-logo.png" />
@@ -147,6 +157,8 @@ In summary, the tangible roles that have been recognised to encompass "front-end
 > A UI grid-system for React applications, styled with Polymorph
 
 [Github](https://github.com/One-Nexus/PAX5) | [NPM](#TODO) | [Wiki](https://github.com/One-Nexus/PAX5/wiki)
+
+----
 
 ### Cell
 
