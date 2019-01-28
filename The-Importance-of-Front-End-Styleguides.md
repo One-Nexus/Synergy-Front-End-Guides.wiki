@@ -6,7 +6,7 @@ For the sake of argument, there isn't much difference between a front-end styleg
 
 > [NNGroup have a great page on front-end styleguides](https://www.nngroup.com/articles/front-end-style-guides/)
 
-It would be useful to know exactly "how" having a front-end styleguide leads to improved productivity and quality, which is what this guide will attempt to bring to light. To recap from the previous [Synergy Values](Synergy-Values) guide, some goals when dealing with website/webapp code might be to create a product that is:
+It would be useful to know exactly "how" having a front-end styleguide leads to improved productivity and quality, which is what this guide will attempt to bring to light. To recap from the previous [Synergy Values](https://github.com/One-Nexus/Synergy-Front-End-Guides/wiki/Synergy-Values) guide, some goals when dealing with website/webapp code might be to create a product that is:
 
 * maintainable
 * scalable
@@ -43,7 +43,7 @@ Ensure you have the resources to maintain your own styleguide before setting out
 
 ### Project Architecture
 
-Remember that a front-end styleguide is a deliverable; it should ideally be its own repository with its own development tools. As mentioned in the [Synergy Values article](Synergy-Values#2-project-architecture), a general starting point for a front-end styleguide is the following project structure: 
+Remember that a front-end styleguide is a deliverable; it should ideally be its own repository with its own development tools. As mentioned in the [Synergy Values article](https://github.com/One-Nexus/Synergy-Front-End-Guides/wiki/Synergy-Values#2-project-architecture), a general starting point for a front-end styleguide is the following project structure: 
 
 ```
 dist/
@@ -61,7 +61,7 @@ This section is really only for those who are privileged enough to be able to ch
 
 ### Build Your Components
 
-Hopefully you have a list of components from your design team; if not [One-Nexus](#TODO) comes with a collection of pre-made components covering the most common design needs that you can use. Remember to adhere to the [Synergy Values](Synergy-Values#synergy) when developing your components, ensuring they are tested and documented.
+Hopefully you have a list of components from your design team; if not [One-Nexus](#TODO) comes with a collection of pre-made components covering the most common design needs that you can use. Remember to adhere to the [Synergy Values](https://github.com/One-Nexus/Synergy-Front-End-Guides/wiki/Synergy-Values#synergy) when developing your components, ensuring they are tested and documented.
 
 ### Develop Static Prototypes
 
@@ -92,8 +92,8 @@ With this conclusion in mind, the goal of One-Nexus is provide tools for helping
 
 ###### Further reading:
 
-* [Front End Roles at Scale: Front End vs UI](Front-End-Roles-at-Scale:-Front-End-vs-UI)
-* [Front-End Roles at Scale: Agile/SCRUM?](Front-End-Roles-at-Scale:-SCRUM)
+* [Front End Roles at Scale: Front End vs UI](https://github.com/One-Nexus/Synergy-Front-End-Guides/wiki/Front-End-Roles-at-Scale:-Front-End-vs-UI)
+* [Front-End Roles at Scale: Agile/SCRUM?](https://github.com/One-Nexus/Synergy-Front-End-Guides/wiki/Front-End-Roles-at-Scale:-SCRUM)
 
 ## UI Tools
 
