@@ -48,7 +48,7 @@ From this, the conclusion is that a UI developer is someone who builds/maintains
 
 ## Front-End Ops
 
-Whilst the separation of the UI is perhaps the most significant, there are still other concerns with regards to front-end development that also have arguments for them being considered full-time jobs as well. Some common time-consuming tasks of front-end developers include:
+Whilst the separation of the UI is perhaps the most significant, there are still other concerns with regards to front-end development that also have arguments for them to be considered full-time jobs as well. Some common time-consuming tasks of front-end developers include:
 
 * Setting up local development environment
 * Reviewing code
