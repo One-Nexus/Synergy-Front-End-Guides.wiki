@@ -52,7 +52,7 @@ Whilst the separation of the UI is perhaps the most significant, there are still
 
 * Create local development environment
 * Create build scripts etc.
-* Reviw code
+* Review code
 * Deploy code/CI
 * Project architecture
 * Solution architecture
@@ -86,7 +86,7 @@ In summary, the tangible roles that have been recognised to encompass "front-end
 
 * Create local development environment
 * Create build scripts etc.
-* Reviw code
+* Review code
 * Deploy code/CI
 * Project architecture
 * Solution architecture
