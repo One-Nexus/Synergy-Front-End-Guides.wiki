@@ -110,7 +110,7 @@ The `top`, `bottom`, `left` and `right` properties are often used for layout pur
 
 Let's take a look at some source code before and after adopting this philosophy, taking an `accordion` module as the example.
 
-> This examples uses various [One-Nexus tools](https://github.com/One-Nexus)
+> This examples implements various [One-Nexus tools](https://github.com/One-Nexus)
 
 For context, the markup for the accordion module that we will be styling is:
 
