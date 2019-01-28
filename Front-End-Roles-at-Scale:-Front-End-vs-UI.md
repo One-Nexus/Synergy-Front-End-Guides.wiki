@@ -37,7 +37,7 @@ As well as all the other goals previously laid out, several other considerations
 
 * Adheration to design styleguide
 * Prototype implementations of components
-* Conducting user-research on prototypes
+* Conduct user-research on prototypes
 * Documentation of components
 * DX of components
 * Testing of components
@@ -52,11 +52,11 @@ Whilst the separation of the UI is perhaps the most significant, there are still
 
 * Create local development environment
 * Create build scripts etc.
-* Reviewing code
-* Deploying code/CI
+* Reviw code
+* Deploy code/CI
 * Project architecture
 * Solution architecture
-* Ensuring code is secure
+* Ensure code is secure
 * General debugging
 
 These can be thought of as "operational" tasks, and form the "Front-End Ops" domain. Again, in order to satisfy the goals previously laid out, and in order to achieve some of the above tasks to a high standard, then it could arguably require the work of a full-time job to act as a sort of "front-end gatekeeper", taking ownership of the above operations.
@@ -69,7 +69,7 @@ In summary, the tangible roles that have been recognised to encompass "front-end
 
 * Create/maintain UI component library/styleguide
 * Prototype implementations of components
-* Conducting user-research on prototypes
+* Conduct user-research on prototypes
 * Documentation of components
 * DX of components
 * Testing of components
@@ -80,15 +80,18 @@ In summary, the tangible roles that have been recognised to encompass "front-end
 * Integrate UI components
 * Handle implementation of backend API
 * Handle implementation with CMS
+* Contribute to component library & ops
 
 ###### Front-End Ops Engineer
 
-* Setting up local development environment
-* Reviewing code
-* Deploying code/CI
+* Create local development environment
+* Create build scripts etc.
+* Reviw code
+* Deploy code/CI
 * Project architecture
-* Ensuring code is secure
-* Debugging
+* Solution architecture
+* Ensure code is secure
+* General debugging
 
 With these roles in mind, the goal of One-Nexus is to provide tools and guides to facilitate UI developers and in turn front-end ops engineers.
 
