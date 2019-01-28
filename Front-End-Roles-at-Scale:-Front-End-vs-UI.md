@@ -50,12 +50,14 @@ From this, the conclusion is that a UI developer is someone who builds/maintains
 
 Whilst the separation of the UI is perhaps the most significant, there are still other concerns with regards to front-end development that also have arguments for them to be considered full-time jobs as well. Some common time-consuming tasks of front-end developers include:
 
-* Setting up local development environment
+* Create local development environment
+* Create build scripts etc.
 * Reviewing code
 * Deploying code/CI
 * Project architecture
+* Solution architecture
 * Ensuring code is secure
-* Debugging
+* General debugging
 
 These can be thought of as "operational" tasks, and form the "Front-End Ops" domain. Again, in order to satisfy the goals previously laid out, and in order to achieve some of the above tasks to a high standard, then it could arguably require the work of a full-time job to act as a sort of "front-end gatekeeper", taking ownership of the above operations.
 
