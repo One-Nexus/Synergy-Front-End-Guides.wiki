@@ -259,7 +259,7 @@ Having now moved the configurable properties into their own file, this may now l
 
 To be clear about one thing: this is not "CSS-in-JSON". Even if you can technically prove it to be the case, the way of thinking to arrive at that conclusion misses the point of our goal. What we have is configuration whose properties happen to correspond to valid CSS properties; the fact of which is taken advantage of by the tools we are using to automatically generate the CSS for the corresponding properties.
 
-If the concept still doesn't make sense, consider the same concept with the configuration keys slightly re-worded, and without the magic aspect of the JSON properties creating CSS. This might leave you with something like:
+If the concept still doesn't make sense (or it still seems to be CSS-in-JSON), consider the same concept with the configuration keys slightly re-worded, and without the magic aspect of the JSON properties creating CSS. This might leave you with something like:
 
 ```js
 {
