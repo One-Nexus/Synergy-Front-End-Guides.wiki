@@ -328,4 +328,4 @@ In summary, the main practical benefits to this theory include:
 * Allow cosmetic updates to be more efficiently handled
 * Improve overall how CSS is used in your product by drawing more attention to individual properties
 
-...which of course all contribute to the common goals of software development such as scalability and maintainability.
+...which all contribute to the common goals of software development such as scalability and maintainability.
