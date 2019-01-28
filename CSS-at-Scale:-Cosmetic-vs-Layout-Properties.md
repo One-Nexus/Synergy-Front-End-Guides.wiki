@@ -215,7 +215,7 @@ Without the cosmetic properties contaminating the file, there are now approximat
 
 Having now moved the configurable properties into their own file, this may now look something like:
 
-```json
+```js
 {
     "accordion": {
         "panel": {
@@ -253,7 +253,7 @@ To be clear about one thing: this is not "CSS-in-JSON". Even if you can technica
 
 If the concept still doesn't make sense, consider the same concept with the configuration keys slightly re-worded, and without the magic aspect of the JSON properties creating CSS. This might leave you with something like:
 
-```json
+```js
 {
     "accordion": {
         "panel-color": "red",
@@ -284,7 +284,7 @@ Now in `accordion.scss` you might have something like:
 
 Which satisfies the goal of being able to make the value configurable (good for the business!), but still leaves the source code contaminated (bad for scalability!). For all intents and purposes (from a configuration point of view), this:
 
-```json
+```js
 {
     "accordion": {
         "panel-color": "red",
@@ -295,7 +295,7 @@ Which satisfies the goal of being able to make the value configurable (good for 
 
 ...is really no different to this:
 
-```json
+```js
 {
     "accordion": {
         "panel": {
