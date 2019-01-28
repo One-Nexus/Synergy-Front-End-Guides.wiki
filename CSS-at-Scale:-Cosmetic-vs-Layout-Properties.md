@@ -219,9 +219,9 @@ modules/
 
 Without the cosmetic properties contaminating the file, there are now approximately 85% less properties to worry about, and the remaining properties are much more easy to decipher.
 
-###### modules/accordion/config.json
-
 Having now moved the configurable properties into their own file, this may now look something like:
+
+###### modules/accordion/config.json
 
 ```js
 {
