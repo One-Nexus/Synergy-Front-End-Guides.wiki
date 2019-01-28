@@ -153,28 +153,29 @@ modules/
             }
         }
 
-        @include component('title', (
-            'display': block,
-            'cursor': pointer,
-            'background': transparent,
-            'color': #444444",
-            'border': 1px solid rgba(black, 0.15),
-            'padding': 1em,
-            'transition': 0.4s,
-            ':hover': (
-                'background': #384BC9,
-                'border-color': #384BC9,
-                'color": white
-            )
-        ));
+        @include component('title') {
+            display: block;
+            cursor: pointer;
+            background: transparent;
+            color: #444444";
+            border: 1px solid rgba(black, 0.15);
+            padding: 1em;
+            transition: 0.4s;
 
-        @include component('content', (
-            'display': none,
-            'background': white,
-            'color': #444444,
-            'border': 1px solid rgba(black, 0.15),
-            'padding': 1.5em
-        ));
+            &:hover {
+                background: #384BC9;
+                border-color: #384BC9;
+                color: white;
+            }
+        }
+
+        @include component('content') {
+            display: none;
+            background: white;
+            color: #444444;
+            border: 1px solid rgba(black, 0.15);
+            padding: 1.5em;
+        }
     }       
 }
 ```
@@ -205,13 +206,13 @@ modules/
             }
         }
 
-        @include component('title', (
-            'cursor': pointer
-        ));
+        @include component('title') {
+            cursor: pointer;
+        }
 
-        @include component('content', (
-            'display': none
-        ));
+        @include component('content') {
+            display: none;
+        }
     }       
 }
 ```
