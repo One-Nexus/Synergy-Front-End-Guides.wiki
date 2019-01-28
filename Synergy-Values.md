@@ -87,39 +87,59 @@ Looking inside the `modules` directory, how to group your modules (or components
 
 With this in mind, the ideal result would be a collection of generic reusable modules that could be adapted and extended to satisfy any design/UI requirement. The reality would however most likely result in requiring at least several non-generic specific modules that may only ever be used once, but let's still roll with the ideal scenario, as it means we don't have to make an assumption about how to group our modules (which as previously mentioned is quite subjective).
 
-Here's a list, in alphabetical order, of some common UI modules:
+Here's a list of some common UI modules:
 
-* Accordion
-* Alert-Bar
-* Billboard
-* Blockquote
-* Breadcrumb
-* Button
-* Card
-* Carousel
-* Container
-* Dropdown
-* Footer
-* Form
-* Google-Map
-* Header
-* Heading
-* Image
-* List
-* Logo
-* Modal
-* Navigation
-* Overlay
-* Preloader
-* Progress-Bar
-* Table
-* Tabs
-* Tooltip
-* Scroll-Top
-* Search
-* Side-Nav
+<table>
+    <tbody>
+        <tr>
+            <td>Accordion</td>
+            <td>Alert-Bar</td>
+            <td>Billboard</td>
+        </tr>
+        <tr>
+            <td>Blockquote</td>
+            <td>Breadcrumb</td>
+            <td>Button</td>
+        </tr>
+        <tr>
+            <td>Card</td>
+            <td>Carousel</td>
+            <td>Container</td>
+        </tr>
+        <tr>
+            <td>Dropdown</td>
+            <td>Footer</td>
+            <td>Form</td>
+        </tr>
+        <tr>
+            <td>Header</td>
+            <td>Image</td>
+            <td>List</td>
+        </tr>
+        <tr>
+            <td>Logo</td>
+            <td>Modal</td>
+            <td>Navigation</td>
+        </tr>
+        <tr>
+            <td>Overlay</td>
+            <td>Preloader</td>
+            <td>Progress-Bar</td>
+        </tr>
+        <tr>
+            <td>Table</td>
+            <td>Tabs</td>
+            <td>Tooltip</td>
+        </tr>
+        <tr>
+            <td>Scroll-Top</td>
+            <td>Search</td>
+            <td>Side-Nav</td>
+        </tr>
+    </tbody>
+</table>
 
-For our example project we will assume that this is the entire list of modules for our project, and that we can create our entire UI using only these modules (but not necessarily only the code within these modules...).
+For our hypothetical example project we will assume that this is the entire list of modules for our project, and that we can create our entire UI using only these modules.
 
 So far we haven't had to create anything along side our `modules` directory, but we need a place *include* these modules we've just created. You might choose to even have a separate repository for your UI components, isolated from any application data, but even still you would likely want somewhere to create static prototypes of your views, leaving us with:
 
@@ -162,13 +182,47 @@ Once you strip away the technologies that once dictated your architecture and re
 
 A crucial aspect to a maintainable front-end code-base is the naming convention you use for your UI modules/components. If nothing else, having a solid convention that your entire team adheres to is likely enough to significantly impact your team's productivity, as it will shape how your team think about the UI, naturally pushing it to a more modular state.
 
+### Modules, Components and Modifiers
+
 If we're assuming our website/webapp is made-up of of screens, which are made up of modules, what are modules made up of? At this point various realms and contexts in the industry are polluted with similar words, so without taking these into account and going purely off whatever word seems to have the most suitable definition, *modules* are made up of *components*. For example, you may have an `accordion` module that is composed of `panel` components, which in turn may be composed of `title` and `content` components. So in theory, with the correct structure and naming convention, any HTML element in the DOM would either be a module or a component of a module (or a component of a component).
+
+Represented as `XML`, an Accordion module might look like:
+
+```xml
+<Accordion>
+    <Panel>
+        <Title />
+        <Content />
+    </Panel>
+    <Panel>
+        <Title />
+        <Content />
+    </Panel>
+</Accordion>
+```
+
+In Synergy terms this would be represented as:
+
+```xml
+<Module>
+    <Component>
+        <Component />
+        <Component />
+    </Component>
+    <Component>
+        <Component />
+        <Component />
+    </Component>
+</Component>
+```
+
+This convention ensures your UI is structured into ergonomic modules and components that can optionally have modifiers to highlight difference in visual state. In essence, each page would be a collection of modules, and each module would be a collection of components.
 
 ### Synergy Naming Convention
 
 > The Synergy naming convention is more or less identical to [BEM](https://en.bem.info/methodology/key-concepts/) (in terms of theory/philosophy; not in practice), just with different defaults and keywords - so for brevity and lack of wanting to re-invent the wheel, it is recommended to read more about BEM to understand the motivations behind and benefits of the convention. The main difference is that in Synergy, what is referred to as a `Module` is referred to as a `Block` in BEM, and what's referred to as a `Component` in Synergy is referred to an `Element` in BEM.
 
-The naming convention used by Synergy and Synergy projects follows the following structure:
+The naming convention used by Synergy and Synergy projects for DOM elements follows the following structure:
 
 ```
 [module][component-glue][component][modifier-glue][modifier]
@@ -181,8 +235,6 @@ Which in BEM would be represented as:
 ```
 
 This convention allows for syntactic flexibility whilst adhering to a standard philosophy.
-
-The convention ensures your UI is structured into ergonomic modules and components that can optionally have modifiers to highlight difference in visual state. In essence, each page would be a collection of modules, and each module would be a collection of components.
 
 ###### HTML Example
 
