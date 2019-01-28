@@ -157,7 +157,7 @@ modules/
             display: block;
             cursor: pointer;
             background: transparent;
-            color: #444444";
+            color: #444444;
             border: 1px solid rgba(black, 0.15);
             padding: 1em;
             transition: 0.4s;
