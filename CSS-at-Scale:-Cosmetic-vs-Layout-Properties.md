@@ -319,7 +319,7 @@ Which satisfies the goal of being able to make the value configurable (good for 
 
 ## Conclusion
 
-By treating CSS properties as two distinct categories (cosmetic and layout), you can leverage certain benefits that can ultimately lead to a increased productivity, as outlined in the article. Doing so only really makes sense at scale and if you have the right tools to handle the benefits leveraged.
+By treating CSS properties as two distinct categories (cosmetic and layout), you can leverage certain benefits that can ultimately lead to an increase in productivity, as outlined in the article. Doing so only really makes sense at scale and if you have the right tools to handle the benefits leveraged.
 
 In summary, the main practical benefits to this theory include:
 
