@@ -23,17 +23,17 @@ Let's assume your project has some sort of UI modules folder with each module ha
 
 ```
 modules/
-|    |- accordion/
-|    |    |- styles.scss
+|    |-- accordion/
+|    |    |-- styles.scss
 ```
 
 It would just be too impractical (and too easy) to suggest something like:
 
 ```
 modules/
-|    |- accordion/
-|    |    |- layout.scss
-|    |    |- cosmetic.scss
+|    |-- accordion/
+|    |    |-- layout.scss
+|    |    |-- cosmetic.scss
 ```
 
 ...(though it's not really a terrible suggestion), but the better way to solve the issue introduces a new way of thinking, and that is to view cosmetic CSS properties of your UI module as *configuration*, instead of code. After all, for cosmetic properties to convey meaning, you don't need inherent understanding of CSS (unlike layout properties); "color: red;" will mean something to anyone who speaks English; "display: block" will not. Again, this may seem like a trivial nuance that has no relevancy, but in practice it can ultimately lead to the difference between requiring a new release and not requiring one, given that cosmetic properties can directly correlate to business needs (you can imagine the business requesting something to be red in color, but never for  something to be "display: block;").
@@ -42,9 +42,9 @@ So now that we're thinking about our cosmetic CSS properties as configuration in
 
 ```
 modules/
-|    |- accordion/
-|    |    |- config.json
-|    |    |- layout.scss
+|    |-- accordion/
+|    |    |-- config.json
+|    |    |-- layout.scss
 ```
 
 ...with JSON being a standard format for data. From a theory point of view this is great, but from a practice point of view it isn't much use because Sass can't interpret JSON out-the-box, and JSON can't write to stylesheets. The technical "how-to" to achieve the goal set out by this article is somewhat out-of-scope; there would be a million different ways to achieve it technically, so the focus will continue to be on the theory. But just to throw it out there, all this theory is possible in practice using the [Synergy framework](#TODO) from One-Nexus.
@@ -131,8 +131,8 @@ For context, the markup for the accordion module that we will be styling is:
 
 ```
 modules/
-|    |- accordion/
-|    |    |- styles.scss
+|    |-- accordion/
+|    |    |-- styles.scss
 ```
 
 ###### modules/accordion/styles.scss
@@ -184,9 +184,9 @@ modules/
 
 ```
 modules/
-|    |- accordion/
-|    |    |- config.json
-|    |    |- layout.scss
+|    |-- accordion/
+|    |    |-- config.json
+|    |    |-- layout.scss
 ```
 
 ###### modules/accordion/layout.scss
