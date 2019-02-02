@@ -60,8 +60,6 @@ class MyComponent extends Component {
 }
 ```
 
-<sup>Source: [Stackoverflow](https://stackoverflow.com/a/42630743/2253888)</sup>
-
 > Editor's note: The above code may look better when using [React Hooks](https://reactjs.org/docs/hooks-intro.html)
 
 The question has to be asked, why is the above better than:
