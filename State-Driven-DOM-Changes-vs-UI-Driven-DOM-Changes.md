@@ -168,7 +168,7 @@ function handleClick(event) {
 
 ### Synergy Solution
 
-> Visit the [Synergy Framework Project]
+> Visit the [Synergy Framework Project](#TODO)
 
 Synergy uses a slightly different convention to BEM (instead of Blocks and Elements there are Modules and Components), though adheres to the same philosophy, and can effectively achieve the same as the above pseudo-code with:
 
