@@ -196,7 +196,7 @@ function handleClick(event) {
 
 ## Conclusion
 
-By viewing each UI element (such as an accordion) as an abstract module built up of components, it allows for the creation of tools that can easily render, style and interact with DOM elements without using any React State/Lifecycle methods, allowing your source code to be cleaner and more concise.
+By viewing each UI element (such as an accordion) as an abstract module built up of components, it allows for the creation of tools that can easily render, style and interact with DOM elements without using any React State/Lifecycle methods, allowing both your store and your source code to be cleaner and more concise.
 
 * The DOM-rendering library for Synergy is [Lucid](https://github.com/One-Nexus/Lucid)
 * The DOM-styling library for Synergy is [Polymorph](https://github.com/One-Nexus/Polymorph) (JavaScript)/[Cell](https://github.com/One-Nexus/Cell) (Sass)
