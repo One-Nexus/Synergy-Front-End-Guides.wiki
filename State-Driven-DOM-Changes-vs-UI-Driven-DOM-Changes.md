@@ -78,6 +78,34 @@ function handleClick(event) {
 
 ...which would achieve the exact same thing, except we are directly manipulating the DOM, which is normally considered a big no-no in React. But when we consider the reason why it's considered a big no-no, which is because it makes managing state more difficult, we know we don't have to be concerned with this because our UI state is considered to be totally separate from the global/Redux state. In essence, we know in advance that UI states will never be competing with content/business states, so if we add a class of `active` to a div when clicked to update it's visual state, we know that no change to the Redux store will ever affect this class, because the Redux store is only concerned with the content of the div (e.g. show different content for logged in user), and not how the content is presented.
 
+If you needed to apply the `active` class based off some global application state, you would handle this from a container component, and update the functional component like so:
+
+```jsx
+const MyComponent = ({ active, ...props }) => (
+    <div onClick={handleClick} className={active ? 'active' : null}>
+        {this.props.text}
+    </div>
+);
+
+function handleClick(event) {
+    event.target.classList.toggle('active');
+}
+```
+
+...effectively allowing the functional component to be `active` by default by passing a prop. A container component could make use of component re-rendering to re-render the functional component as active based off any piece of data that returns a `truthy` value. The container component for this example may resemble:
+
+```jsx
+class MyContainer extends React.Component {
+    ...
+
+    render() {
+        return (
+            <MyComponent active={this.state.active} />
+        );
+    }
+}
+```
+
 ### Complex Interactions
 
 The above example of adding a class to an element when clicked is a trivially easy interaction to conceive, but a real-life example may be more complicated, and may involve having to find parent/child DOM elements from the event target. When manipulating DOM elements directly, it's important to have a solid [naming convention](https://github.com/One-Nexus/Synergy-Front-End-Guides/wiki/Synergy-Values#3-naming-convention) so that targeting parent/child DOM elements can be done reliably. 
