@@ -34,7 +34,7 @@ With an understanding that we want to be separating UI-driven state changes from
 * Theoretically lose React as a dependency (assuming a JSX standard, i.e no `class Hello extends React.Component`)
 * Ability to use vanilla JavaScript to handle user interactions by directly manipulating the DOM (UI interactions can be encapsulated into their own portable realm)
 
-As useful as React's `setState` method is, it's more tailored to making changes in [container components](https://medium.com/@dan_abramov/smart-and-dumb-components-7ca2f9a7c7d0) based off updates to the Redux store, as opposed to trivial DOM updates like adding/removing classes. Let's look at a barebones example of adding a class to a DOM element when the element is clicked, using a Class Component and React's `setState` method:
+As useful as React's `setState` method is, it's more tailored to making changes in [container components](https://medium.com/@dan_abramov/smart-and-dumb-components-7ca2f9a7c7d0) based off updates to the Redux store, as opposed to trivial DOM updates like adding/removing classes based on a click event. Let's look at a barebones example of adding a class to a DOM element when the element is clicked, using a Class Component and React's `setState` method:
 
 ```js
 class MyComponent extends Component {
