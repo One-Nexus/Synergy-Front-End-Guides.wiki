@@ -112,7 +112,7 @@ The above example of adding a class to an element when clicked is a trivially ea
 
 ## The Solution
 
-To summarise the problem, it's the need to separate business and presentation state whilst not relying on React's `setState()` method to handle trivial presentation state changes (i.e. DOM updates relating to presentation, triggered by user interactions). In which case the solution is to simply not use `setState()` and instead use native JavaScript for such DOM updates. Since such updates are the result of a user interaction (typically a `click`) that will be handled by a prop on a React Component (e.g. `onClick`) then an [Event Object](https://developer.mozilla.org/en-US/docs/Web/API/Event) will always be passed to any event handlers, from which the clicked DOM element can be retrieved via `event.target`, from which any parent/child DOM elements of interest can be retrieved.
+To summarise the problem, it's the need to separate business and presentation state whilst not relying on React's `setState()` method to handle trivial presentation state changes (i.e. DOM updates relating to presentation, triggered by user interactions). In which case the solution is to simply not use `setState()` and instead use native JavaScript for such DOM updates. Since such updates are the result of a user interaction (typically a `click` event) that will be handled by a prop on a React Component (e.g. `onClick`) then an [Event Object](https://developer.mozilla.org/en-US/docs/Web/API/Event) will always be passed to any event handlers, from which the clicked DOM element can be retrieved via `event.target`, from which any parent/child DOM elements of interest can be retrieved.
 
 Consider the following `<Accordion>` component:
 
