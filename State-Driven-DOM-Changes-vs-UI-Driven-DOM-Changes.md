@@ -47,9 +47,7 @@ class MyComponent extends Component {
     }
 
     handleClick() {
-        this.setState((prevState) => {
-            return { active: !prevState.active }
-        });
+        this.setState((prevState) => ({ active: !prevState.active }));
     }
 
     render() {
