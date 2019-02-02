@@ -66,7 +66,7 @@ The question has to be asked, why is the above better than:
 
 ```jsx
 const MyComponent = (props) => (
-    <div onClick={handleClick}>{this.props.text}</div>
+    <div onClick={handleClick}>{props.text}</div>
 );
 
 function handleClick(event) {
@@ -81,7 +81,7 @@ If you needed to apply the `active` class based off some global application stat
 ```jsx
 const MyComponent = ({ active, ...props }) => (
     <div onClick={handleClick} className={active ? 'active' : null}>
-        {this.props.text}
+        {props.text}
     </div>
 );
 
