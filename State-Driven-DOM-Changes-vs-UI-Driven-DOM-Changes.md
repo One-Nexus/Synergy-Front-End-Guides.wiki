@@ -104,7 +104,7 @@ class MyContainer extends React.Component {
 }
 ```
 
-The only way an accordion's active state could become out-of-sync would be if the Redux store had some property that directly referenced the accordion's `active` state, in which case this wouldn't be updated when the user toggles the accordion. As we have decided not to use the global/Redux state to manage UI states, this will never be the case. The Redux store should have no awareness that an accordion even exists, let alone whether it's open or closed.
+The only way an accordion's active state could become out-of-sync would be if the Redux store had some property that directly referenced the accordion's `active` state, in which case this wouldn't be updated when the user toggles the accordion by clicking. As we have decided not to use the global/Redux state to manage UI states, this will never be the case. The Redux store should have no awareness that an accordion even exists, let alone whether it's open or closed.
 
 ### Complex Interactions
 
