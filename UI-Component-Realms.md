@@ -13,7 +13,7 @@ From this, we can identify at least two realms: *presentation* and *logic* (or *
 |   |   |-- presentation.scss
 ```
 
-This type of structure has been used well for some time now, but in modern applications it's not enough for a complete module. In a modular world, you create a module, export it, and then import it elsewhere to consume it without having to worry about its supporting assets (like styles and logic). Thus, a module needs a place to import the styles and logic and apply them to some interface. Synergy refers to this place as the "Interaction Realm". In Synergy projects, this realm will be occupied by a `jsx` file exporting a React component that acts as the complete UI module.
+This type of structure has been used well for some time now, but in modern applications it's not enough for a complete module. In a modular world, you create a module, export it, and then import it elsewhere to consume it without having to worry about its supporting assets (like styles and logic). Thus, a module needs a place to import the styles and logic and apply them to some interface. Synergy refers to this place as the "Interface Realm" (or a module's *interface*). In Synergy projects, this realm will be occupied by a `jsx` file exporting a React component that acts as the complete UI module.
 
 This may now leave us with something like:
 
