@@ -2,7 +2,7 @@ From the [Synergy Values](#TODO) guide it's been established that for maintainab
 
 It's worth looking at how any given UI module may be constructed - if we're able to identify the highest level concerns common to all UI modules it will allow us to structure them in a way that helps achieve our goals of creating software that is maintainable and scalable by adopting a sensible separation of concerns.
 
-In an *ideal* world any given module would be constructed of just a single file containing all code required for its functionality, and any time anything to do with the module needs updating, you would come to this single file to make a change. In practice however, the type of change made to a UI module may vary greatly in substance and value, from the way it looks to the way it works. It's for this reason that it's typical to separate presentational code from logical code, and this paradigm still applied at a modular level, for the same reasons.
+In an *ideal* world any given module would be constructed of just a single file containing all code required for its functionality, and any time anything to do with the module needs updating, you would come to this single file to make a change. In practice however, the type of change made to a UI module may vary greatly in substance and value, from the way it looks to the way it works. It's for this reason that it's typical to separate presentational code from logical code, and this paradigm still applies at a modular level, for the same reasons.
 
 From this, we can identify at least two realms: *presentation* and *logic* (or *styles* and logic). Consider an `accordion` UI module that has separate files for its presentation and its logic; this may look something like:
 
