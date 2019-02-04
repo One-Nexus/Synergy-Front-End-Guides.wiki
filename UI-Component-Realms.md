@@ -57,7 +57,7 @@ This leaves us with the following realms which we consider a UI module to be con
 * Interactions
 * Interface
 
-We can combine this concept with another concept, and that is [separating cosmetic CSS properties from your styles](#TODO) and treating them as configuration, leaving the only remaining CSS properties being used for layout/positioning. This may now leave us with something like (essentially renaming `styles.scss` to `layout.scss`):
+We can combine this concept with another concept, and that is [separating cosmetic CSS properties from your styles](#TODO) and treating them as configuration, leaving the only remaining CSS properties being used for layout/positioning. This effectively allows us to re-think our `styles` realm as a `layout` realm, and gives more responsibility to the `configuration` realm:
 
 ```
 |-- modules
