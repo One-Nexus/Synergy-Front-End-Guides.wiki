@@ -57,4 +57,4 @@ This leaves us with the following realms which we consider a UI module to be con
 * Interactions
 * Interface
 
-Synergy a framework for building UI modules that are separated into the above realms.
+[Synergy](#TODO) is a framework for building UI modules that are separated into the above realms.
