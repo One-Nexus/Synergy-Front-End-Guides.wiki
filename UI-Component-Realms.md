@@ -49,3 +49,12 @@ Whilst thinking about modules as these separate realms synergising together to f
 ```
 
 ...which for all intents and purposes is the same, but from an architectural point of view is noticeably different.
+
+This leaves us with the following realms which we consider a UI module to be constructed of:
+
+* Configuration
+* Styles
+* Interactions
+* Interface
+
+Synergy a framework for building UI modules that are separated into the above realms.
