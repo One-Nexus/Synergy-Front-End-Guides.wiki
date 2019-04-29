@@ -55,7 +55,7 @@ So far we've just looked at two CSS properties (`display` and `color`), but it s
 
 There's actually [around 500 valid CSS properties](https://github.com/known-css/known-css-properties/blob/master/source/w3c.json), and the exact nature of whether or not the property should be considered "cosmetic" or "layout" related depends on the context in which it is used more than anything.
 
-The main objective is actually to increase productivity by moving potentially configurable properties into configuration and separating them completely from layout properties - so the real question is "is this property likely ever going to be changed more than once?" or even "could this property be changed at any point to directly satisfy some business requirement?". Consider whether a "non-technical" person could be given charge of changing the value of the property in question, and whether or not changing the value could break the product.
+The main objective is actually to increase productivity by moving potentially configurable properties into configuration and separating them completely from properties that are unlikely to change rarely, or never - so the real question is "is this property likely ever going to be changed more than once?" or even "could this property be changed at any point to directly satisfy some business requirement?". Consider whether a "non-technical" person could be given charge of changing the value of the property in question, and whether or not changing the value could break the product.
 
 As a rough idea, here's how some common properties may often be separated:
 
