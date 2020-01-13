@@ -235,6 +235,10 @@ How to express these contexts in CQ depends on the specific nature of the contex
     // the target element (e.g it is some parent element)
   },
 
+  'and:{PSEUDO-STATE}': {
+    // @TODO
+  },
+
   'with-{COMPONENT}': {
     // @TODO
   },
