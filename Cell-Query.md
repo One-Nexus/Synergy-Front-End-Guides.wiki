@@ -189,8 +189,6 @@ Some desirable contexts may include things like:
 
 How to express these contexts in CQ depends on the specific nature of the context. Without digging too much into the API at this point, an overview of the possible CQ expressions is:
 
-> In the below examples, expressions are represented by `{EXPRESSION}` - the curly braces are not to be included
-
 ```js
 {
   ...
