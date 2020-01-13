@@ -189,16 +189,60 @@ Some desirable contexts may include things like:
 
 How to express these contexts in CQ depends on the specific nature of the context. Without digging too much into the API at this point, an overview of the possible CQ expressions is:
 
+> In the below examples, expressions are represented by `{EXPRESSION}` - the curly braces are not to be included
+
 ```js
 {
   ...
 
   'is-{MODIFIER}': {
-    // apply styles when specified modifier is present on the element
+    // apply styles when specified Modifier is present on the Element
+  },
+
+  '{COMPONENT}-is-{MODIFIER}': {
+    // apply styles when specified Modifier is present on the specified parent
+    // Component 
+  },
+
+  '${MODULE}-is-{MODIFIER}': {
+    // apply styles when specified Modifier is present on the specified parent
+    // Module 
   },
 
   '$-is-{MODIFIER}': {
-    // apply styles when specified modifier is present on the parent Module element
+    // apply styles when specified modifier is present on the parent Module
+  },
+
+  ':{PSEUDO-STATE}: {
+    // @TODO
+  },
+
+  '{COMPONENT}:{PSEUDO-STATE}: {
+    // @TODO
+  },
+
+  '${MODULE}:{PSEUDO-STATE}: {
+    // @TODO
+  },
+
+  '$:{PSEUDO-STATE}': {
+    // apply styles when specified pseudo-state is present on the parent 
+    // Module
+  },
+
+  'and-is-{MODIFIER}': {
+    // apply styles when specified modifier is present on the previously 
+    // scoped element, where the previously scoped element also has a context
+    // of a present modifier, and where the previously scoped element is not 
+    // the target element (e.g it is some parent element)
+  },
+
+  'with-{COMPONENT}': {
+    // @TODO
+  },
+
+  'with-${MODULE}': {
+    // @TODO
   }
 }
 ```
