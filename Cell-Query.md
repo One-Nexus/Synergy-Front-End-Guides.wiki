@@ -213,7 +213,7 @@ How to express these contexts in CQ depends on the specific nature of the contex
     // apply styles when specified modifier is present on the parent Module
   },
 
-  ':{PSEUDO-STATE}: {
+  ':{PSEUDO-STATE}': {
     // @TODO
   },
 
