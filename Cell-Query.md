@@ -221,7 +221,7 @@ How to express these contexts in CQ depends on the specific nature of the contex
     // @TODO
   },
 
-  '${MODULE}:{PSEUDO-STATE}: {
+  '${MODULE}:{PSEUDO-STATE}': {
     // @TODO
   },
 
