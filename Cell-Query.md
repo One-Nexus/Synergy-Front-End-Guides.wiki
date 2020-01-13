@@ -194,7 +194,11 @@ How to express these contexts in CQ depends on the specific nature of the contex
   ...
 
   'is-{MODIFIER}': {
-    // apply styles to current element when specified modifier is present
+    // apply styles when specified modifier is present on the element
+  },
+
+  '$-is-{MODIFIER}': {
+    // apply styles when specified modifier is present on the parent Module element
   }
 }
 ```
