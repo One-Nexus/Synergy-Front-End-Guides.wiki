@@ -230,7 +230,7 @@ When your Context involves a parent Element, there are various CQ Expressions av
 {
   myComponent: {
     '$-is-foo': {
-      // apply styles when parent module has `foo` Modifier
+      // apply styles when Parent module has `foo` Modifier
     }
   }
 }
