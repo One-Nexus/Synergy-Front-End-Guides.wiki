@@ -1,6 +1,6 @@
 Cell Query (Or Cell Query Stylesheets / CQSS) is a theoretical API that can be implemented to author styles for systems which have [Graphical User-Interfaces](https://en.wikipedia.org/wiki/Graphical_user_interface) (GUIs) that are built using [_modular_ or _component_ based architectures](https://en.wikipedia.org/wiki/Component-based_software_engineering), where the available _styles_ exist as [_key:value_ pairs](https://en.wikipedia.org/wiki/Attribute%E2%80%93value_pair) (such as [CSS](https://developer.mozilla.org/en-US/docs/Web/CSS)).
 
-The goal is to allow the style definitions for your system to exist as plain objects with keys and values, with as little logical overhead as possible, whilst still being as versatile in nature as something like CSS.
+The goal is to allow the style definitions for your system to exist as plain objects with keys and values, with as little logical overhead as possible, whilst still being as versatile in nature as something like CSS, allowing them to be engine-agnostic.
 
 This page is intended to serve as the standard definition and documentation of Cell Query (CQ). As CQ is a theoretical API, in order for it to "work", you need an implementation. For a list of available implementations, [visit this page](#TODO).
 
