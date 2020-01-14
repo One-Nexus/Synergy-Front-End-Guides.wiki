@@ -167,7 +167,7 @@ const Header = {
 }
 ```
 
-...here, we are targeting `Header Nav Item` Sub-Components and applying some padding to them. 
+...here, we are targeting Header Nav Item Sub-Components and applying some padding to them. 
 
 Don't be confused by the above snippet - you could possibly think that we are trying to say "target Header Item Components when they are children of the Header Nav Component" (allowing Header Item Components to also exists outside of Header Nav, should you so require) - if we were trying to express this using CQ, we must first target the Element we want to apply styles to (Header Item Components), _then_ we can specify the context:
 
