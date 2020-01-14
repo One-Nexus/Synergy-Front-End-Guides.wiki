@@ -83,7 +83,7 @@ CQ also assumes that your UI is created using Modules/Components as defined by t
 
 The first thing to know is that the styles for a given Module should exist as a single object (containing the stylistic information for all Components/Sub-Components of the Module).
 
-Within Object, keys can either be:
+Within Objects, keys can either be:
 
 * a style property of your system's styling engine (for example, any CSS property, with the value naturally being your desired property value)
 * the name of a [Component](#TODO) (the value should be an Object containing the Component's styles)
