@@ -24,7 +24,7 @@ Modules are the core building blocks that your system's UI is made of. CQ would 
 > In [React](https://reactjs.org/) terms, you can consider Modules to be your system's [_Presentational Components_](https://medium.com/@yassimortensen/container-vs-presentational-components-in-react-8eea956e1cea)
 
 * Modules, along with [Components](#TODO), are considered _Elements_
-* Modules can be nested within one another (for example, a Header module could contain a Button module) - generally, a Module nested within another Module can also be considered a [Component](#TODO) of the containing Element
+* Modules can be nested within one another (for example, a Header module could contain a Button module) - generally, a Module nested within another Module can also be considered a [Component](#TODO) of the containing Element (@TODO - check prev sentence re use of Module/Element/Component)
 
 ### Components
 
