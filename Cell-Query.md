@@ -83,15 +83,14 @@ CQ also assumes that your UI is created using Modules/Components as defined by t
 
 The first thing to know is that the styles for a given Module should exist as a single object (containing the stylistic information for all Components/Sub-Components of the Module).
 
-Within the object, keys can either be:
+Within Object, keys can either be:
 
 * a style property of your system's styling engine (for example, any CSS property, with the value naturally being your desired property value)
-* the name of a Component (the value should be an object containing the Component's styles)
+* the name of a [Component](#TODO) (the value should be an Object containing the Component's styles)
 * some [CQ Expression](#TODO) (with the value being an Object containing the styles to apply when the expression is matched)
+* other keys can naturally exist but they won't be handled by CQ
 
-...with these rules recursing to nested Objects.
-
-Within this object, Components/Sub-Components can be "targeted" in order to style them. You will only ever "target" a Component/Sub-Component once - all rules which affect the styles of the Component/Module will be added under the single target. **This concept is pivotal when is comes to understanding and using CQ**.
+...with these rules also applying to nested Objects. You will only ever "target" a Component/Sub-Component once - all rules which affect the styles of the Component/Module will be added under the single target. **This concept is pivotal when is comes to understanding and using CQ**. 
 
 This differs to CSS, where you may target the same element multiple times in a _cascading_ fashion to apply different styles based on different rules:
 
@@ -133,7 +132,7 @@ const Header = {
 }
 ```
 
-In the above snippet, the `$-is-` part of the `$-is-dark` key tells CQ to apply styles to the Element when the parent Module has the specified Modifier (i.e `dark`) ([learn more](#TODO)). Note that the Header Nav Component is only being "targeted" once. This means that the following is not logical in CQ (which, if you were used to CSS, you may be inclined to do if you wanted to style the Header Nav Component when the parent Header Module had a `dark` modifier):
+In the above snippet, the `$-is-` part of the `$-is-dark` [CQ Expression](#TODO) tells CQ to apply styles to the Element when the parent Module has the specified Modifier (i.e `dark`) ([learn more](#TODO)). Note that the Header Nav Component is only being "targeted" once. This means that the following is not logical in CQ (which, if you were used to CSS, you may be inclined to do if you wanted to style the Header Nav Component when the parent Header Module had a `dark` modifier):
 
 ```js
 const Header = {
@@ -185,7 +184,7 @@ const Header = {
 }
 ```
 
-...here, the `in-` part of the `in-nav` key tells CQ to apply styles to Element only when it is a child of the specified Element (i.e Header Nav Component) ([learn more](#TODO)), whilst still allowing the raw Header Item Components to be styled, and without having to target any Elements twice. In CQ, the ability to style the same Element based on different conditions without having to target said Element more than once is known as using _Context_.
+...here, the `in-` part of the `in-nav` [CQ Expression](#TODO) tells CQ to apply styles to Element only when it is a child of the specified Element (i.e Header Nav Component) ([learn more](#TODO)), whilst still allowing the raw Header Item Components to be styled, and without having to target any Elements twice. In CQ, the ability to style the same Element based on different conditions without having to target said Element more than once is known as using _Context_.
 
 ### Context
 
@@ -196,6 +195,63 @@ Some desirable contexts may include things like:
 * presence of a Modifier/Pseudo-State on the Element
 * existence of a parent Element
 * presence of a Modifier/Pseudo-State on a parent Element
+
+The order of precedence for Contexts will be determined by the order that the context appears in the flow (with down flow Contexts taking precedence). There are no "specificity" rules like with CSS (as they are not needed, since there is no Cascading; if you wanted a particular Context to have a higher specificity than some other Context, you would simply move it below it).
+
+#### Nested/Chained Contexts
+
+Contexts can be nested/chained, so that you can apply styles to an Element only when multiple Contexts/Expressions are matched at the same time. To do this, you would use a [CQ Expression](#TODO), the specific one depending on the nature of your Element.
+
+##### Nesting Element Contexts
+
+When your Context applies to the current Element, you use either the `is-{MODIFIER}` or `:{PSEUDO-STATE}` [CQ Expressions](#TODO). These expressions can be nested within one another.
+
+A basic example of nesting multiple Contexts for a given Element is:
+
+```js
+{
+  color: 'blue',
+
+  'is-alpha': {
+    'is-fizz': {
+      color: 'red'
+    }
+  }
+}
+```
+
+...here, the color `red` would only be applied when the Element has both the `alpha` and `fizz` Modifiers.
+
+##### Nesting Parent Element Contexts
+
+When your Context involves a parent Element, there are various CQ Expressions available, such as `$-is-{MODIFIER}` or `$:{PSEUDO-STATE}` (amongst others, depending on the nature of the parent Element):
+
+```js
+{
+  myComponent: {
+    '$-is-foo': {
+      // apply styles when parent module has `foo` Modifier
+    }
+  }
+}
+```
+
+To chain another Context, you use the `and-is-{MODIFIER}` or `and:{PSEUDO-STATE}` CQ Expressions:
+
+```js
+{
+  myComponent: {
+    '$-is-foo': {
+      // apply styles when parent module has `foo` Modifier
+      'and:hover': {
+        // apply styles when parent module has `foo` Modifier and is hovered
+      }
+    }
+  }
+}
+```
+
+Contexts can theoretically be infinitely chained. In practice however, nesting/chaining Contexts more than one level should be avoided where possible (especially when chaining multiple Modifiers).
 
 #### CQ Expressions
 
