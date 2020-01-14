@@ -255,7 +255,7 @@ Contexts can theoretically be infinitely chained. In practice however, nesting/c
 
 #### CQ Expressions
 
-How to express these contexts in CQ depends on the specific nature of the context. A key within an object that is used to determine some context is known as a CQ Expression. Without digging too much into the API at this point, an overview of the possible CQ expressions is:
+How to express a given Context in CQ depends on the specific nature of the Context. A key within an Object that is used to determine some Context is known as a CQ Expression. Without digging too much into the API at this point, an overview of the possible CQ Expressions is:
 
 ```js
 {
