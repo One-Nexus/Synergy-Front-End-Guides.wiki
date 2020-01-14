@@ -191,7 +191,7 @@ Some desirable contexts may include things like:
 
 #### CQ Expressions
 
-How to express these contexts in CQ depends on the specific nature of the context. Without digging too much into the API at this point, an overview of the possible CQ expressions is:
+How to express these contexts in CQ depends on the specific nature of the context. A key within an object that is used to determine some context is known as a CQ Expression. Without digging too much into the API at this point, an overview of the possible CQ expressions is:
 
 ```js
 {
@@ -259,7 +259,3 @@ How to express these contexts in CQ depends on the specific nature of the contex
   }
 }
 ```
-
-## API
-
-@TODO
