@@ -83,6 +83,14 @@ CQ also assumes that your UI is created using Modules/Components as defined by t
 
 The first thing to know is that the styles for a given Module should exist as a single object (containing the stylistic information for all Components/Sub-Components of the Module).
 
+Within the object, keys can either be:
+
+* a style property of your system's styling engine (for example, any CSS property, with the value naturally being your desired property value)
+* the name of a Component (the value should be an object containing the Component's styles)
+* some [CQ Expression](#TODO) (with the value being an Object containing the styles to apply when the expression is matched)
+
+...with these rules recursing to nested Objects.
+
 Within this object, Components/Sub-Components can be "targeted" in order to style them. You will only ever "target" a Component/Sub-Component once - all rules which affect the styles of the Component/Module will be added under the single target. **This concept is pivotal when is comes to understanding and using CQ**.
 
 This differs to CSS, where you may target the same element multiple times in a _cascading_ fashion to apply different styles based on different rules:
