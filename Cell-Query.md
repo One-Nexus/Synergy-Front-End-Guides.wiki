@@ -255,7 +255,7 @@ To chain another Context, you use the `and-is-{MODIFIER}` or `and:{PSEUDO-STATE}
 
 Contexts can theoretically be infinitely chained. In practice however, nesting/chaining Contexts more than one level should be avoided where possible (especially when chaining multiple Modifiers).
 
-When nesting multiple Contexts that in total relate to multiple Elements, you should start from the inside and work your way out (meaning, the more nested an Element is in the chain, the less nested it should appear in the DOM).
+When nesting multiple Contexts that in total relate to multiple Elements, you should start from the inside and work your way out (meaning, the more nested an Element is in the chain, the less nested it should appear in your DOM, or DOM equivalent).
 
 ```js
 {
