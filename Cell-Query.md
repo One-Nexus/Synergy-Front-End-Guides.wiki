@@ -353,37 +353,3 @@ How to express a given Context in CQ depends on the specific nature of the Conte
   }
 }
 ```
-
-### Avoid Elements with Same Name (Within the Same Module)
-
-> Authors should not create Sub-Components that have the same name as other Components or Sub-Components within the same Module
-
-The following is an HTML snippet demonstrating the issue:
-
-```html
-<div class="MyModule">
-  <div class="MyModule__Foo">
-    <div class="MyModule__Fizz">...</div>
-  </div>
-
-  <div class="MyModule__Alpha">
-    <div class="MyModule__Alpha__Foo">
-      <div class="MyModule__Fizz">...</div>
-    </div>
-  </div>
-</div>
-```
-
-Here, we have a MyModule Foo Component, and a MyModule Alpha Foo Sub-Component, which both contain MyModule Fizz Components. If we wanted to style the MyModule Fizz Components only when they are a child of the MyModule Alpha Foo Sub-Component, you would do:
-
-```js
-const MyModule = {
-  Fizz: {
-    'in-Foo': {
-      ...
-    }
-  }
-}
-```
-
-...however, this will also target MyModule Fizz Components when they are children of MyModule Foo Components, or indeed any other Sub-Components named `Foo`. This shows why you should avoid creating Elements with the same name (even if they are Sub-Components) inside the same Module. This is also part of the reason why Sub-Components in general should be avoided where possible.
