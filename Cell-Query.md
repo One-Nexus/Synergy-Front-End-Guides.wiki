@@ -323,11 +323,11 @@ How to express a given Context in CQ depends on the specific nature of the Conte
   },
 
   '--{MODIFIER}': {
-    // [14] alias for [1]
+    // [15] alias for [1]
   },
 
   'modifier({MODIFIER})': {
-    // [14] alias for [1]
+    // [16] alias for [1]
   }
 }
 ```
