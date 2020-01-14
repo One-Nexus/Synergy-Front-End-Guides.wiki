@@ -31,7 +31,7 @@ Modules are the core building blocks that your system's UI is made of. CQ would 
 Components are the optional building blocks that your Modules are made of (simple Modules may not require the use of Components). As the name implies, Components are the individual components of your Module.
 
 * Components, along with [Modules](#TODO), are considered _Elements_
-* An Element can simultaneously be a Module _and_ a Component (for example, a Header CTA Component could also be a Button Module) - generally, Modules nested within other Modules can also be though of as Components of the containing Module
+* An Element can simultaneously be a Module _and_ a Component (for example, a Header CTA Component could also be a Button Module) - generally, Modules nested within other Modules can also be thought of as Components of the containing Module (@TODO - look at prev sentence re use of Element/Module/Component)
 * Components can be nested within other Components without requiring a direct visual relationship with the containing Component (for example, a Header Navigation Component may contain a Header CTA Component, whose styles should be consistent with other CTAs within the Header, and whose styles have no relationship with the Navigation)
 
 ### Sub-Components
