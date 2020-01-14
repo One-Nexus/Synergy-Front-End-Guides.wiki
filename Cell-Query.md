@@ -67,7 +67,7 @@ Certain Elements may require grouping or wrapping, where the styles of the wrapp
 In CQ this would be assumed to be handled by a Group/Wrapper Module, with a passed Modifier relating it to the Element(s) which it contains. For example, a collection of Button Modules could be grouped by a Group Module with a passed `Button` modifier, or a Header Module could be wrapped by a Wrapper Module with a passed `Header` Modifier.
 
 * A Group can be a collection of the same Element (for example, a collection of Buttons, or Navigation Items)
-* A Wrapper is a wrapping element for a separate, single element (for example, a Header Module may have a wrapping element for positioning purposes)
+* A Wrapper is a wrapping Element for a separate, single Element (for example, a Header Module may have a wrapping Element for positioning purposes)
 
 The stylistic information pertaining to the separate instances of a Group/Wrapper Module are better suited with the styles for the Elements that are being grouped/wrapped (it makes more sense to keep the Button Group styles in the same location as the rest of the Button styles), so CQ caters for this by allowing you to style Group/Wrapper elements as if they were effective Components of the Element(s) being grouped/wrapped.
 
