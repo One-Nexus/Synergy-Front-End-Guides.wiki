@@ -24,14 +24,14 @@ Modules are the core building blocks that your system's UI is made of. CQ would 
 > In [React](https://reactjs.org/) terms, you can consider Modules to be your system's [_Presentational Components_](https://medium.com/@yassimortensen/container-vs-presentational-components-in-react-8eea956e1cea)
 
 * Modules, along with [Components](#TODO), are considered _Elements_
-* Modules can be nested within one another (for example, a Header module could contain a Button module) - generally, a Module nested within another Module can also be considered a [Component](#TODO) of the containing Element (@TODO - check prev sentence re use of Module/Element/Component)
+* Modules can be nested within other Elements (for example, a Header module could contain a Button module, or a Header Navigation Component could contain an Icon Module) - generally, a Module nested within another Element can also be considered a [Component](#TODO) of the containing Element
 
 ### Components
 
 Components are the optional building blocks that your Modules are made of (simple Modules may not require the use of Components). As the name implies, Components are the individual components of your Module.
 
 * Components, along with [Modules](#TODO), are considered _Elements_
-* An Element can simultaneously be a Module _and_ a Component (for example, a Header CTA Component could also be a Button Module) - generally, Modules nested within other Modules can also be thought of as Components of the containing Module (@TODO - look at prev sentence re use of Element/Module/Component)
+* An Element can simultaneously be a Module _and_ a Component (for example, a Header CTA Component could also be a Button Module) - generally, Modules nested within other Elements can also be thought of as Components of the containing Element
 * Components can be nested within other Components without requiring a direct visual relationship with the containing Component (for example, a Header Navigation Component may contain a Header CTA Component, whose styles should be consistent with other CTAs within the Header, and whose styles have no relationship with the Navigation)
 
 ### Sub-Components
@@ -43,7 +43,7 @@ In some cases, your Module's Components may become complex and require child Com
 Modules should be granular enough that their Components do not require Sub-Components; in the above Header Navigation Item example, _Navigation_ should probably be abstracted into its own Module.
 
 * Sub-Components are still considered Components for all intents and purposes (and hence also considered Elements)
-* Sub-Components can contain other Sub-Components (this REALLY should be avoided - e.g. Header Navigation Item Link)
+* Sub-Components can contain nested Sub-Components (this REALLY should be avoided - e.g. Header Navigation Item Link)
 * Sub-Components can contain regular Components and other Modules without the nested Components/Modules having any visual relationship with the containing Sub-Component (for example, a Heaver Navigation Item Sub-Component could contain a a Header Link Component, whose styles should be consistent with other Links within the Header, and whose styles have no relationship with the Navigation Items)
 
 ### Modifiers
