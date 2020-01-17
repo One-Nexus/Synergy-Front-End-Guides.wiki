@@ -92,6 +92,8 @@ Pseudo-Components are unique in that unlike regular Components, they cannot be p
 
 This means that if you attempt to query a Pseudo-Component for some context, you will in fact be querying its containing Element. This allows you to easily style Pseudo-Components based on their containing Element's context:
 
+> This example uses JavaScript as the CQ implementation language; for more information on what the keys are doing, see the [CQ Expressions section](#cq-expressions)
+
 ```js
 {
   MyComponent: {
@@ -110,6 +112,7 @@ This means that if you attempt to query a Pseudo-Component for some context, you
 
 The reason why the behaviour is like this is firstly because Pseudo-Components cannot have Modifiers or Pseudo-States, and secondly because of the nature of how Pseudo-Components are created, the logical alternative to achieve the above would be:
 
+> This example uses JavaScript as the CQ implementation language; for more information on what the keys are doing, see the [CQ Expressions section](#cq-expressions)
 
 ```js
 {
@@ -189,7 +192,9 @@ In Sass, targeting the same element twice can effectively be eradicated by using
 }
 ```
 
-...which is the same theory behind CQ, where the above may exist as something like (using JavaScript as the [DSL](https://en.wikipedia.org/wiki/Domain-specific_language)):
+...which is the same theory behind CQ, where the above may exist as something like:
+
+> This example uses JavaScript as the CQ implementation language; for more information on what the keys are doing, see the [CQ Expressions section](#cq-expressions)
 
 ```js
 const Header = {
@@ -204,6 +209,8 @@ const Header = {
 ```
 
 In the above snippet, the `$-is-` part of the `$-is-dark` [CQ Expression](#cq-expressions) tells CQ to apply styles to the Element when the parent Module has the specified Modifier (i.e `dark`). Note that the Header Nav Component is only being "targeted" once. This means that the following is not logical in CQ (which, if you were used to CSS, you may be inclined to do if you wanted to style the Header Nav Component when the parent Header Module had a `dark` modifier):
+
+> This example uses JavaScript as the CQ implementation language; for more information on what the keys are doing, see the [CQ Expressions section](#cq-expressions)
 
 ```js
 const Header = {
@@ -225,6 +232,8 @@ const Header = {
 
 Sub-Components have much the same relationship with Components as Components do with Modules, in terms of how they are "targeted", as seen by this example:
 
+> This example uses JavaScript as the CQ implementation language; for more information on what the keys are doing, see the [CQ Expressions section](#cq-expressions)
+
 ```js
 const Header = {
   Nav: {
@@ -241,6 +250,8 @@ const Header = {
 ...here, we are targeting Header Nav Item Sub-Components and applying some padding to them. 
 
 Don't be confused by the above snippet - you could possibly think that we are trying to say "target Header Item Components when they are children of the Header Nav Component" (allowing Header Item Components to also exists outside of Header Nav, should you so require) - if we were trying to express this using CQ, we must first target the Element we want to apply styles to (Header Item Components), _then_ we can specify the context:
+
+> This example uses JavaScript as the CQ implementation language; for more information on what the keys are doing, see the [CQ Expressions section](#cq-expressions)
 
 ```js
 const Header = {
@@ -259,7 +270,7 @@ const Header = {
 
 ### Context
 
-In CQ, whenever we want to apply some styles to an Element based on some condition, this condition is known as _Context_. Once we have ["targeted" an Element](#targeting-elements), that's it, all styles for all circumstances of the Element in question are kept within this target.
+In CQ, whenever we want to apply some styles to an Element based on one or more conditions, this condition set is known as a _Context_. Once we have ["targeted" an Element](#targeting-elements), that's it, all styles for all Contexts of the Element in question are kept within this target, meaning no Element is ever "targeted" more than once.
 
 Some desirable contexts may include things like:
 
@@ -278,6 +289,8 @@ Contexts can be nested/chained, so that you can apply styles to an Element only 
 When your Context applies to the current Element, you use either the `is-{MODIFIER}` or `:{PSEUDO-STATE}` [CQ Expressions](#cq-expressions). These expressions can be nested within one another.
 
 A basic example of nesting multiple Contexts for a given Element is:
+
+> This example uses JavaScript as the CQ implementation language; for more information on what the keys are doing, see the [CQ Expressions section](#cq-expressions)
 
 ```js
 {
@@ -350,6 +363,8 @@ When nesting multiple Contexts that in total relate to multiple Elements, you sh
 ##### Specificity
 
 Contexts which contain multiple conditions will have a higher specificity, even when placed before Contexts with fewer conditions, as shown by this snippet:
+
+> This example uses JavaScript as the CQ implementation language; for more information on what the keys are doing, see the [CQ Expressions section](#cq-expressions)
 
 ```js
 {
