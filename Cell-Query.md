@@ -4,7 +4,7 @@ The goal is to allow the style definitions for your system to exist as plain obj
 
 This page is intended to serve as the standard definition and documentation of Cell Query (CQ). As CQ is a theoretical API, in order for it to "work", you need an implementation. For a list of available implementations, [visit this page](#TODO).
 
-> Whilst CQ is a theoretical API designed to be compatible with any engine, it was built with HTML and CSS in mind
+> Whilst CQ is a theoretical API designed to be compatible with any engine, it was designed with HTML and CSS in mind
 
 ## Introduction
 
