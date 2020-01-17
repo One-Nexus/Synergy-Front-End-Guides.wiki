@@ -60,6 +60,49 @@ Pseudo-Components are similar to Components, except that they should be created 
 
 Pseudo-States and Pseudo-Components can be [styled using a special API](#TODO), compared with regular Modifiers/Components.
 
+* Both Modules and Components can have Pseudo-Components
+
+#### Context and Pseudo-Components
+
+Pseudo-Components are unique in that unlike regular Components, they cannot be passed Modifiers. They also have a more direct relationship with their parent Elements. Because of their unique nature, they behave slightly un-intuitively. As with regular Components, Pseudo-Components would only ever be targeted just once, however their local context comes from their containing Element.
+
+This means that if you attempt to query a Pseudo-Component for some context, you will in fact be querying its containing Element. This allows you to easily style Pseudo-Components based on their containing Element's context:
+
+```js
+{
+  MyComponent: {
+    ':before': {
+      color: 'red',
+
+      'is-active': {
+        color: 'blue'
+      }
+    }
+  }
+}
+```
+
+...here, the text within the `:before` Pseudo-Component will be `blue` when the `MyComponent` Component has the `active` Modifier.
+
+The reason why the behaviour is like this is firstly because Pseudo-Components cannot have Modifiers or Pseudo-States, and secondly because of the nature of how Pseudo-Components are created, the logical alternative to achieve the above would be:
+
+
+```js
+{
+  MyComponent: {
+    ':before': {
+      color: 'red',
+
+      'MyComponent-is-active': {
+        color: 'blue'
+      }
+    }
+  }
+}
+```
+
+The repetition here would superfluous in practice given the constraints of Pseudo-Components and the nature of how they are cretaed.
+
 ### Groups/Wrappers
 
 Certain Elements may require grouping or wrapping, where the styles of the wrapping/grouping Element depend on the contained child/children Elements.
