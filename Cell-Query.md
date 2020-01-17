@@ -343,7 +343,7 @@ Contexts which contain multiple conditions will have a higher specificity, even 
 
 #### CQ Expressions
 
-How to express a given Context in CQ depends on the specific nature of the Context. A key within an Object that is used to determine some Context is known as a CQ Expression. Without digging too much into the API at this point, an overview of the possible CQ Expressions is:
+How to express a given Context in CQ depends on the specific nature of the Context. A key within an Object that is used to determine some Context is known as a CQ Expression. An overview of the possible CQ Expressions is:
 
 ```js
 {
