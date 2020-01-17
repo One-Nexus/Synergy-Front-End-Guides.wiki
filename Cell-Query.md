@@ -6,24 +6,24 @@ This page is intended to serve as the standard definition and documentation of C
 
 ###### Index
 
-* [Introduction](#TODO)
-  * [Modules](#TODO)
-  * [Components](#TODO)
-  * [Sub-Components](#TODO)
-  * [Modifiers](#TODO)
-  * [Pseudo-States/Pseudo-Components](#TODO)
-    * [Context and Pseudo-Components](#TODO)
-  * [Groups/Wrappers](#TODO)
-* [Core Fundamentals](#TODO)
-  * [One Object Per Module/Component/Sub-Component](#TODO)
-    * [Sub-Components](#TODO)
-  * [Context](#TODO)
-    * [Nested/Chained Contexts](#TODO)
-      * [Nesting Element Contexts](#TODO)
-      * [Nesting Parent Element Contexts](#TODO)
-      * [Deeply Nested Contexts (Avoid!)](#TODO)
-      * [Specificity](#TODO)
-    * [CQ Expressions](#TODO)
+* [Introduction](#introduction)
+  * [Modules](#modules)
+  * [Components](#components)
+  * [Sub-Components](#sub-components)
+  * [Modifiers](#modifiers)
+  * [Pseudo-States/Pseudo-Components](#pseudo-statespseudo-components)
+    * [Context and Pseudo-Components](#context-and-pseudo-components)
+  * [Groups/Wrappers](#groupswrappers)
+* [Core Fundamentals](#core-fundamentals)
+  * [One Object Per Module/Component/Sub-Component](#one-object-per-modulecomponentsub-component)
+    * [Sub-Components](#sub-components-1)
+  * [Context](#context)
+    * [Nested/Chained Contexts](#nestedchained-contexts)
+      * [Nesting Element Contexts](#nesting-element-contexts)
+      * [Nesting Parent Element Contexts](#nesting-parent-element-contexts)
+      * [Deeply Nested Contexts (Avoid!)](#deeply-nested-contexts-avoid)
+      * [Specificity](#specificity)
+    * [CQ Expressions](#cq-expressions)
 
 > Whilst CQ is a theoretical API designed to be compatible with any engine, it was designed with HTML and CSS in mind
 
@@ -46,14 +46,14 @@ Modules are the core building blocks that your system's UI is made of. CQ would 
 
 > In [React](https://reactjs.org/) terms, you can consider Modules to be your system's [_Presentational Components_](https://medium.com/@yassimortensen/container-vs-presentational-components-in-react-8eea956e1cea)
 
-* Modules, along with [Components](#TODO), are considered _Elements_
-* Modules can be nested within other Elements (for example, a Header module could contain a Button module, or a Header Navigation Component could contain an Icon Module) - generally, a Module nested within another Element can also be considered a [Component](#TODO) of the containing Element
+* Modules, along with [Components](#components), are considered _Elements_
+* Modules can be nested within other Elements (for example, a Header module could contain a Button module, or a Header Navigation Component could contain an Icon Module) - generally, a Module nested within another Element can also be considered a [Component](#components) of the containing Element
 
 ### Components
 
 Components are the optional building blocks that your Modules are made of (simple Modules may not require the use of Components). As the name implies, Components are the individual components of your Module.
 
-* Components, along with [Modules](#TODO), are considered _Elements_
+* Components, along with [Modules](#modules), are considered _Elements_
 * An Element can simultaneously be a Module _and_ a Component (for example, a Header CTA Component could also be a Button Module) - generally, Modules nested within other Elements can also be thought of as Components of the containing Element
 * Components can be nested within other Components without requiring a direct visual relationship with the containing Component (for example, a Header Navigation Component may contain a Header CTA Component, whose styles should be consistent with other CTAs within the Header, and whose styles have no relationship with the Navigation)
 
@@ -87,7 +87,7 @@ Pseudo-States and Pseudo-Components can be [styled using a special API](#TODO), 
 
 #### Context and Pseudo-Components
 
-Pseudo-Components are unique in that unlike regular Components, they cannot be passed Modifiers. They also have a more direct relationship with their parent Elements. Because of their unique nature, they behave slightly un-intuitively. As with regular Components, Pseudo-Components would only ever be targeted just once, however their local context comes from their containing Element.
+Pseudo-Components are unique in that unlike regular Components, they cannot be passed Modifiers. They also have a more direct relationship with their parent Elements. Because of their unique nature, they behave slightly un-intuitively. As with regular Components, Pseudo-Components would only ever be [targeted](#targeting-elements) just once, however their local context comes from their containing Element.
 
 This means that if you attempt to query a Pseudo-Component for some context, you will in fact be querying its containing Element. This allows you to easily style Pseudo-Components based on their containing Element's context:
 
@@ -143,7 +143,7 @@ The stylistic information pertaining to the separate instances of a Group/Wrappe
 
 CQ assumes your system can be styled using a pre-defined set of properties that can be assigned values ([Key-Value Pairs](https://en.wikipedia.org/wiki/Attribute%E2%80%93value_pair)), such as CSS. A collection of keys and values can be thought of as an _Object_. 
 
-CQ also assumes that your UI is created using Modules/Components as defined by the [CQ Introduction](#TODO).
+CQ also assumes that your UI is created using Modules/Components as defined by the [CQ Introduction](#introduction).
 
 ### One Object Per Module/Component/Sub-Component
 
@@ -152,11 +152,15 @@ The first thing to know is that the styles for a given Module should exist as a 
 Within Objects, keys can either be:
 
 * a style property of your system's styling engine (for example, any CSS property, with the value naturally being your desired property value)
-* the name of a [Component](#TODO) (the value should be an Object containing the Component's styles)
-* some [CQ Expression](#TODO) (with the value being an Object containing the styles to apply when the expression is matched)
+* the name of a [Component](#components) (the value should be an Object containing the Component's styles)
+* some [CQ Expression](#cq-expressions) (with the value being an Object containing the styles to apply when the expression is matched)
 * other keys can naturally exist but they won't be handled by CQ
 
-...with these rules also applying to nested Objects. You will only ever "target" a Component/Sub-Component once - all rules which affect the styles of the Component/Module will be added under the single target. **This concept is pivotal when is comes to understanding and using CQ**. 
+...with these rules also applying to nested Objects. 
+
+#### "Targeting" Elements
+
+You will only ever "target" a Component/Sub-Component once - all rules which affect the styles of the Component/Module will be added under the single target. **This concept is pivotal when is comes to understanding and using CQ**. 
 
 This differs to CSS, where you may target the same element multiple times in a _cascading_ fashion to apply different styles based on different rules:
 
@@ -198,7 +202,7 @@ const Header = {
 }
 ```
 
-In the above snippet, the `$-is-` part of the `$-is-dark` [CQ Expression](#TODO) tells CQ to apply styles to the Element when the parent Module has the specified Modifier (i.e `dark`) ([learn more](#TODO)). Note that the Header Nav Component is only being "targeted" once. This means that the following is not logical in CQ (which, if you were used to CSS, you may be inclined to do if you wanted to style the Header Nav Component when the parent Header Module had a `dark` modifier):
+In the above snippet, the `$-is-` part of the `$-is-dark` [CQ Expression](#cq-expressions) tells CQ to apply styles to the Element when the parent Module has the specified Modifier (i.e `dark`). Note that the Header Nav Component is only being "targeted" once. This means that the following is not logical in CQ (which, if you were used to CSS, you may be inclined to do if you wanted to style the Header Nav Component when the parent Header Module had a `dark` modifier):
 
 ```js
 const Header = {
@@ -250,11 +254,11 @@ const Header = {
 }
 ```
 
-...here, the `in-` part of the `in-nav` [CQ Expression](#TODO) tells CQ to apply styles to Element only when it is a child of the specified Element (i.e Header Nav Component) ([learn more](#TODO)), whilst still allowing the raw Header Item Components to be styled, and without having to target any Elements twice. In CQ, the ability to style the same Element based on different conditions without having to target said Element more than once is known as using _Context_.
+...here, the `in-` part of the `in-nav` [CQ Expression](#cq-expressions) tells CQ to apply styles to Element only when it is a child of the specified Element (i.e Header Nav Component), whilst still allowing the raw Header Item Components to be styled, and without having to target any Elements twice. In CQ, the ability to style the same Element based on different conditions without having to target said Element more than once is known as using _Context_.
 
 ### Context
 
-In CQ, whenever we want to apply some styles to an Element based on some condition, this condition is known as _Context_. Once we have ["targeted" an Element](#TODO), that's it, all styles for all circumstances of the Element in question are kept within this target.
+In CQ, whenever we want to apply some styles to an Element based on some condition, this condition is known as _Context_. Once we have ["targeted" an Element](#targeting-elements), that's it, all styles for all circumstances of the Element in question are kept within this target.
 
 Some desirable contexts may include things like:
 
@@ -262,15 +266,15 @@ Some desirable contexts may include things like:
 * existence of a parent Element
 * presence of a Modifier/Pseudo-State on a parent Element
 
-The order of precedence for Contexts will generally be determined by the order that the context appears in the flow (with down flow Contexts taking precedence) (this rule doesn't apply for [Nested contexts](#TODO)). 
+The order of precedence for Contexts will generally be determined by the order that the context appears in the flow (with down flow Contexts taking precedence) (this rule doesn't apply for [Nested contexts](#nestedchained-contexts)). 
 
 #### Nested/Chained Contexts
 
-Contexts can be nested/chained, so that you can apply styles to an Element only when multiple Contexts/Expressions are matched at the same time. To do this, you would use a [CQ Expression](#TODO), the specific one depending on the nature of your Element.
+Contexts can be nested/chained, so that you can apply styles to an Element only when multiple Contexts/Expressions are matched at the same time. To do this, you would use a [CQ Expression](#cq-expressions), the specific one depending on the nature of your Element.
 
 ##### Nesting Element Contexts
 
-When your Context applies to the current Element, you use either the `is-{MODIFIER}` or `:{PSEUDO-STATE}` [CQ Expressions](#TODO). These expressions can be nested within one another.
+When your Context applies to the current Element, you use either the `is-{MODIFIER}` or `:{PSEUDO-STATE}` [CQ Expressions](#cq-expressions). These expressions can be nested within one another.
 
 A basic example of nesting multiple Contexts for a given Element is:
 
