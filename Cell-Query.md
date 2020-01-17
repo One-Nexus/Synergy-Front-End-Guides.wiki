@@ -239,7 +239,7 @@ Some desirable contexts may include things like:
 * existence of a parent Element
 * presence of a Modifier/Pseudo-State on a parent Element
 
-The order of precedence for Contexts will be determined by the order that the context appears in the flow (with down flow Contexts taking precedence). There are no "specificity" rules like with CSS (as they are not needed, since there is no Cascading; if you wanted a particular Context to have a higher specificity than some other Context, you would simply move it below it).
+The order of precedence for Contexts will generally be determined by the order that the context appears in the flow (with down flow Contexts taking precedence) (this rule doesn't apply for [Nested contexts](#TODO)). 
 
 #### Nested/Chained Contexts
 
@@ -317,6 +317,29 @@ When nesting multiple Contexts that in total relate to multiple Elements, you sh
   }
 }
 ```
+
+
+##### Specificity
+
+Contexts which contain multiple conditions (Nested Contexts) will have a higher specificity, even when placed before Contexts with fewer conditions, as shown by this snippet:
+
+```js
+{
+  MyComponent: {
+    'is-fizz': {
+      'is-buzz': {
+        color: 'red'
+      }
+    },
+
+    'is-foo': {
+      color: 'blue'
+    }
+  }
+}
+```
+
+...when the MyComponent Element has all of `fizz`, `buzz` and `foo` Modifiers, the color will be `red`, because the Context controlling the `red` value contains more conditions which are true than any competing Contexts (i.e the Context controlling the `blue` value).
 
 #### CQ Expressions
 
