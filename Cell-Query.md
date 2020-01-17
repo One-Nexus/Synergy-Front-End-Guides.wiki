@@ -13,7 +13,6 @@ This page is intended to serve as the standard definition and documentation of C
   * [Modifiers](#TODO)
   * [Pseudo-States/Pseudo-Components](#TODO)
     * [Context and Pseudo-Components](#TODO)
-  * [Modifiers](#TODO)
   * [Groups/Wrappers](#TODO)
 * [Core Fundamentals](#TODO)
   * [One Object Per Module/Component/Sub-Component](#TODO)
