@@ -16,6 +16,7 @@ This page is intended to serve as the standard definition and documentation of C
   * [Groups/Wrappers](#groupswrappers)
 * [Core Fundamentals](#core-fundamentals)
   * [One Object Per Module/Component/Sub-Component](#one-object-per-modulecomponentsub-component)
+    * ["Targeting" Elements](#targeting-elements)
     * [Sub-Components](#sub-components-1)
   * [Context](#context)
     * [Nested/Chained Contexts](#nestedchained-contexts)
@@ -79,9 +80,9 @@ Pseudo-States and Pseudo-Components [get their name from CSS](https://developer.
 
 Pseudo-States are similar to Modifiers, except that they should be handled by the CQ implementation (i.e - the logic to add/remove them should not depend on CQ authors - similar to CSS's `:hover` and `:active` pseudo-states). They are typically directly bound to some interaction from the user (such as _hovering_ or _pressing_ a button).
 
-Pseudo-Components are similar to Components, except that they should be created by the CQ implementation (i.e - the burden of creating them should not depend on CQ authors - similar to CSS's `:before` and `:after` pseudo-elements).
+Pseudo-Components are similar to Components, except that they should be created by the CQ implementation (i.e - the burden of creating them should not depend on CQ authors - similar to [CSS's `:before` and `:after` pseudo-elements](https://developer.mozilla.org/en-US/docs/Web/CSS/Pseudo-elements)).
 
-Pseudo-States and Pseudo-Components can be [styled using a special API](#TODO), compared with regular Modifiers/Components.
+Pseudo-States and Pseudo-Components can be styled using a special API, compared with regular Modifiers/Components (see the list of [available CQ Expressions](#cq-expressions) for more information).
 
 * Both Modules and Components can have Pseudo-Components
 
