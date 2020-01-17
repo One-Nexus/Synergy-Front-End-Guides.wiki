@@ -321,7 +321,7 @@ When nesting multiple Contexts that in total relate to multiple Elements, you sh
 
 ##### Specificity
 
-Contexts which contain multiple conditions (Nested Contexts) will have a higher specificity, even when placed before Contexts with fewer conditions, as shown by this snippet:
+Contexts which contain multiple conditions will have a higher specificity, even when placed before Contexts with fewer conditions, as shown by this snippet:
 
 ```js
 {
