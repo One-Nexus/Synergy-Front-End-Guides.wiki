@@ -307,7 +307,7 @@ The styles for our example Element are:
 }
 ```
 
-So far this presents no issues. Consider the case where we also want to change the Element's color when it is a child of the Panel Component, and the Panel Component **also** has a `primary` Modifier. Adding to the above, we could simply add the `{COMPONENT}-is-{MODIFIER}` expression (which determines if a parent Component has the specified Modifier, and hence also determines whether the Element is a child of said parent Component):
+So far this presents no issues. Consider the case where we also want to change the Element's color when it is a child of the Panel Component, and the Panel Component *also* has a `primary` Modifier. Adding to the above, we could simply add the `{COMPONENT}-is-{MODIFIER}` expression (which determines if a parent Component has the specified Modifier, and hence also determines whether the Element is a child of said parent Component):
 
 ```js
 {
