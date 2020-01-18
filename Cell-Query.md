@@ -164,7 +164,7 @@ Within Objects, keys can either be:
 
 #### "Targeting" Elements
 
-You will only ever "target" a Component/Sub-Component once - all rules which affect the styles of the Component/Module will be added under the single target. **This concept is pivotal when is comes to understanding and using CQ**. 
+You will only ever "target" a Component/Sub-Component once - all rules which affect the styles of the Component/Module will be added under the single target. **This concept is pivotal when is comes to understanding and using CQ**.
 
 This differs to CSS, where you may target the same element multiple times in a _cascading_ fashion to apply different styles based on different rules:
 
@@ -278,11 +278,153 @@ Some desirable contexts may include things like:
 * existence of a parent Element
 * presence of a Modifier/Pseudo-State on a parent Element
 
-The order of precedence for Contexts will generally be determined by the order that the context appears in the flow (with down flow Contexts taking precedence) (this rule doesn't apply for [Nested contexts](#nestedchained-contexts)). 
+The order of precedence for Contexts will generally be determined by the order that the context appears in the flow (with down flow Contexts taking precedence) (this rule doesn't apply for [Nested contexts](#nestedchained-contexts)).
 
 #### Nested/Chained Contexts
 
 Contexts can be nested/chained, so that you can apply styles to an Element only when multiple Contexts/Expressions are matched at the same time. To do this, you would use a [CQ Expression](#cq-expressions), the specific one depending on the nature of your Element.
+
+##### Grouping Context-Based Rules
+
+Cell Query is designed to be DRY and avoids the need to unnecessarily duplicate keywords when authoring your styles. This can sometimes create a logical overheard when using the various [`CQ Expressions`](#cq-expressions). 
+
+To demonstrate this, we will consider the `is-{MODIFIER}` and `in-{COMPONENT}` expressions (to clarify, `is-{MODIFIER}` determines if the Element has the specified modifier, and `in-{COMPONENT}` determines if the Element is a child of the specified Component).
+
+The styles for our example Element are:
+
+```js
+{
+  color: 'blue',
+
+  'is-active': {
+    color: 'green'
+  },
+
+  'in-Panel': {
+    color: 'red'
+  }
+}
+```
+
+So far this presents no issues. Consider the case where we also want to change the Element's color when it is a child of the Panel Component, and the Panel Component **also** has a `primary` Modifier. Adding to the above, we could simply add the `{COMPONENT}-is-{MODIFIER}` expression (which determines if a parent Component has the specified Modifier, and hence also determines whether the Element is a child of said parent Component):
+
+```js
+{
+  color: 'blue',
+
+  'is-active': {
+    color: 'green'
+  },
+
+  'in-Panel': {
+    color: 'red'
+  },
+
+  'Panel-is-primary': {
+    color: 'magenta'
+  }
+}
+```
+
+Whilst this is fine, the `Panel` keyword is unnecessarily repeated. If several Contexts apply to the same parent Component, it would be preferable to keep them grouped.
+
+One might perhaps attempt the following to achieve this (which to stress, will NOT achieve the desired outcome):
+
+```js
+{
+  color: 'blue',
+
+  'is-active': {
+    color: 'green'
+  },
+
+  'in-Panel': {
+    color: 'red',
+
+    'is-primary': {
+      color: 'magenta'
+    }
+  }
+}
+```
+
+Whilst this seems logical, consider the case where we would also want to change the Element's color when the Element itself has the `active` Modifier, but only also if the Element is a child of the Panel Component. The only way to add this to the above example would be something like:
+
+```js
+{
+  color: 'blue',
+
+  'is-active': {
+    color: 'green',
+
+    'in-Panel': {
+      color: 'deepskyblue'
+    }
+  },
+
+  'in-Panel': {
+    color: 'red',
+
+    'is-primary': {
+      color: 'magenta'
+    }
+  }
+}
+```
+
+...which may not suit how you wish to group your rules (for example, if you wanted to group all Panel rules in the same object). This is why Cell Query has the `and-is-{MODIFIER}` and `and:{PSEUDO-STATE}` expressions, which will always refer to the Element which the previous Context pertains to, and why the `is-{MODIFIER}`/`:{PSEUDO-STATE}` expressions will always refer to the closest [targeted](#targeting-elements) Element.
+
+This means the previous example should correctly be written as: 
+
+```js
+{
+  color: 'blue',
+
+  'is-active': {
+    color: 'green'
+  },
+
+  'in-Panel': {
+    color: 'red',
+
+    'and-is-primary': {
+      color: 'magenta'
+    },
+
+    'is-active': {
+      color: 'deepskyblue'
+    }
+  }
+}
+```
+
+...which may seem illogical at first (the `is-active` looks like it could be referring to the Panel Component instead of the main Element, but that is what `and-is` is for), but hopefully makes sense given the rational. 
+
+You could also instead still group all rules which relate to the `active` Modifier in the same object:
+
+```js
+{
+  color: 'blue',
+
+  'is-active': {
+    color: 'green',
+
+    'in-Panel': {
+      color: 'deepskyblue'
+    }
+  },
+
+  'in-Panel': {
+    color: 'red',
+
+    'and-is-primary': {
+      color: 'magenta'
+    }
+  }
+}
+```
+
+...keeping the API flexible and versatile.
 
 ##### Nesting Element Contexts
 
