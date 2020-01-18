@@ -20,6 +20,7 @@ This page is intended to serve as the standard definition and documentation of C
     * [Sub-Components](#sub-components-1)
   * [Context](#context)
     * [Nested/Chained Contexts](#nestedchained-contexts)
+      * [Grouping Context-Based Rules](#grouping-context-based-rules)
       * [Nesting Element Contexts](#nesting-element-contexts)
       * [Nesting Parent Element Contexts](#nesting-parent-element-contexts)
       * [Deeply Nested Contexts (Avoid!)](#deeply-nested-contexts-avoid)
