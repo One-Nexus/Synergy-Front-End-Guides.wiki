@@ -373,7 +373,7 @@ Whilst this seems logical, consider the case where we would also want to change 
 }
 ```
 
-...which may not suit how you wish to group your rules (for example, if you wanted to group all Panel rules in the same object). This is why Cell Query has the `and-is-{MODIFIER}` and `and:{PSEUDO-STATE}` expressions, which will always refer to the Element which the previous Context pertains to, and why the `is-{MODIFIER}`/`:{PSEUDO-STATE}` expressions will always refer to the closest [targeted](#targeting-elements) Element.
+...which may not suit how you wish to group your rules (for example, if you wanted to group all Panel rules in the same object, as per the original goal). This is why Cell Query has the `and-is-{MODIFIER}` and `and:{PSEUDO-STATE}` expressions, which will always refer to the Element which the previous Context pertains to, and why the `is-{MODIFIER}`/`:{PSEUDO-STATE}` expressions will always refer to the closest [targeted](#targeting-elements) Element.
 
 This means the previous example should correctly be written as: 
 
